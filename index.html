@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Cute Khaki + Metallic Gold Cursive Inline SVG Favicon -->
   <link
@@ -20,12 +20,9 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF3C4'/%3E%3Cstop offset='35%25' stop-color='%23D4AF37'/%3E%3Cstop offset='72%25' stop-color='%23B88E2D'/%3E%3Cstop offset='100%25' stop-color='%23F3D98B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='22' fill='%23EFE7D6'/%3E%3Crect x='4' y='4' width='56' height='56' rx='18' fill='%23F8F3E8' stroke='url(%23mg)' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23mg)' stroke-width='1.2' stroke-dasharray='3,2.5'/%3E%3Cpath d='M50 13 C50.8 15.6 52.4 17.2 55 18 C52.4 18.8 50.8 20.4 50 23 C49.2 20.4 47.6 18.8 45 18 C47.6 17.2 49.2 15.6 50 13 Z' fill='url(%23mg)'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Great Vibes,cursive' font-style='italic' font-size='27' fill='url(%23mg)'%3EHQ%3C/text%3E%3C/svg%3E"
   />
-  <!-- Populated at runtime with a 512x512 Canvas-rendered PNG for iOS Home Screen -->
   <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
-  <!-- Populated at runtime with a Blob URL Web App Manifest -->
   <link id="pwa-manifest" rel="manifest" href="" />
 
-  <!-- Bake the 512x512 HQ icon and Web App Manifest early for standalone hosts -->
   <script>
     (function bakeMoneyHqIcon() {
       try {
@@ -38,14 +35,10 @@
 
         function roundedRectPath(x, y, w, h, r) {
           ctx.beginPath();
-          if (typeof ctx.roundRect === 'function') {
-            ctx.roundRect(x, y, w, h, r);
-          } else {
-            ctx.rect(x, y, w, h);
-          }
+          if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, w, h, r);
+          else ctx.rect(x, y, w, h);
         }
 
-        // Warm minimalist khaki / light brown backdrop
         const bgGrad = ctx.createLinearGradient(0, 0, size, size);
         bgGrad.addColorStop(0, '#F5EFE2');
         bgGrad.addColorStop(0.55, '#E8DEC8');
@@ -53,7 +46,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, size, size);
 
-        // Metallic gold gradient
         const goldGrad = ctx.createLinearGradient(64, 64, size - 64, size - 64);
         goldGrad.addColorStop(0, '#FFF2BE');
         goldGrad.addColorStop(0.28, '#D4AF37');
@@ -61,7 +53,6 @@
         goldGrad.addColorStop(0.82, '#E6C667');
         goldGrad.addColorStop(1, '#9E741E');
 
-        // Soft rounded outer frame
         const pad = 28;
         roundedRectPath(pad, pad, size - pad * 2, size - pad * 2, 118);
         ctx.fillStyle = '#FAF6EE';
@@ -70,7 +61,6 @@
         ctx.lineWidth = 10;
         ctx.stroke();
 
-        // Cute scalloped-feel dashed inner halo
         ctx.save();
         ctx.setLineDash([14, 14]);
         ctx.beginPath();
@@ -80,7 +70,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Center soft latte medallion
         ctx.beginPath();
         ctx.arc(size / 2, 232, 114, 0, Math.PI * 2);
         ctx.fillStyle = '#EFE6D5';
@@ -89,7 +78,6 @@
         ctx.lineWidth = 6;
         ctx.stroke();
 
-        // Cute 4-point sparkles in metallic gold
         function drawSparkle(cx, cy, r) {
           ctx.fillStyle = goldGrad;
           ctx.beginPath();
@@ -105,14 +93,12 @@
         drawSparkle(128, 152, 15);
         drawSparkle(372, 336, 14);
 
-        // Cursive HQ monogram in metallic gold
         ctx.fillStyle = goldGrad;
         ctx.font = 'italic 700 144px "Great Vibes", "Brush Script MT", "Segoe Script", cursive';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('HQ', size / 2, 240);
 
-        // Cursive subtitle in metallic gold
         ctx.fillStyle = goldGrad;
         ctx.font = 'italic 700 54px "Great Vibes", "Brush Script MT", "Segoe Script", cursive';
         ctx.fillText('Money HQ', size / 2, 412);
@@ -128,23 +114,16 @@
           display: 'standalone',
           background_color: '#F5EFE2',
           theme_color: '#E8DFCA',
-          icons: [
-            { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ]
+          icons: [{ src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
         };
         const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
         const manifestLink = document.getElementById('pwa-manifest');
         if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
-      } catch (err) {
-        // Ignore restricted iframe / canvas errors
-      }
+      } catch (err) {}
     })();
   </script>
 
   <style>
-    /* ============================================================
-       DESIGN TOKENS — Minimalist Khaki, Light Brown & Metallic Gold
-       ============================================================ */
     :root {
       --bg-ivory: #F7F3EA;
       --bg-outer: #EAE2D3;
@@ -152,7 +131,6 @@
       --espresso: #5C4B3B;
       --espresso-soft: #75614E;
       --espresso-muted: #8C7762;
-      --gold: linear-gradient(135deg, #F3DE9A 0%, #D4AF37 45%, #A67C24 100%);
       --gold-flat: #C8A23B;
       --gold-bright: #E5C45E;
       --gold-dark: #9D7421;
@@ -172,7 +150,8 @@
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --font-sans: 'Great Vibes', 'Playfair Display', cursive, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-accent: 'Great Vibes', 'Brush Script MT', cursive;
     }
 
     *, *::before, *::after {
@@ -183,26 +162,24 @@
     }
 
     html, body {
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       background-color: var(--bg-outer);
       color: var(--text-main);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Metallic Gold Cursive Text Helper */
     .brand-text h1,
-    .hero-surplus,
-    .extra-card-amount,
     .card-title,
     .modal-header h3 {
+      font-family: var(--font-accent);
+      font-weight: 400;
       background: linear-gradient(135deg, #E8CA68 0%, #C59B27 48%, #9A711C 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    /* Centered Mobile-First App Shell */
     .app-shell {
       max-width: 480px;
       margin: 0 auto;
@@ -213,14 +190,13 @@
       box-shadow: 0 0 40px rgba(108, 88, 66, 0.12);
     }
 
-    /* Sticky Minimalist Khaki / Light Brown Header */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
       background: linear-gradient(160deg, #EFE7D6 0%, #E3D6BE 100%);
       color: var(--text-main);
-      padding: 16px 16px 14px;
+      padding: 15px 16px 13px;
       border-bottom: 1.5px solid var(--gold-flat);
       box-shadow: var(--shadow-sm);
     }
@@ -232,64 +208,47 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
       background: linear-gradient(135deg, #FFF2BE 0%, #D4AF37 50%, #9E741E 100%);
       color: #FAF6EE;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Great Vibes', cursive;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 20px;
+      font-family: var(--font-accent);
+      font-size: 23px;
       border: 1px solid #B88E2D;
       box-shadow: 0 2px 8px rgba(157, 116, 33, 0.25);
     }
 
-    .brand-text h1 {
-      font-size: 24px;
-      font-style: italic;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      line-height: 1.05;
-    }
-
+    .brand-text h1 { font-size: 32px; line-height: 0.95; }
     .brand-text span {
-      font-size: 13px;
-      font-style: italic;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
       color: var(--espresso-muted);
-      font-weight: 500;
+      font-weight: 700;
     }
 
     .btn-gold {
       background: linear-gradient(135deg, #F3DE9A 0%, #D4AF37 55%, #A67C24 100%);
-      color: #FAF6EE;
+      color: #4A3C30;
       border: 1px solid #B88E2D;
       border-radius: 999px;
       padding: 8px 14px;
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 15px;
-      font-weight: 700;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      text-shadow: 0 1px 2px rgba(74, 60, 48, 0.35);
       box-shadow: 0 2px 8px rgba(197, 160, 89, 0.28);
-      transition: transform 0.12s ease;
     }
-
-    .btn-gold:active { transform: scale(0.96); }
 
     .header-summary {
       margin-top: 12px;
@@ -304,20 +263,13 @@
     }
 
     .header-summary-label {
-      font-size: 13px;
-      font-style: italic;
-      letter-spacing: 0.04em;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
       font-weight: 700;
     }
-
-    .header-summary-value {
-      font-size: 23px;
-      font-style: italic;
-      font-weight: 700;
-      color: var(--gold-dark);
-      letter-spacing: 0.01em;
-    }
+    .header-summary-value { font-size: 21px; font-weight: 800; color: var(--gold-dark); }
 
     .income-pills {
       margin-top: 10px;
@@ -334,27 +286,21 @@
       background: rgba(212, 175, 55, 0.16);
       border: 1px solid rgba(184, 142, 45, 0.45);
       color: var(--gold-dark);
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 4px 11px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
 
     .income-pill.primary {
-      background: rgba(252, 249, 243, 0.8);
+      background: rgba(252, 249, 243, 0.85);
       border-color: var(--khaki-mid);
       color: var(--text-main);
     }
 
-    /* Main Content Area */
     .main-content { padding: 16px; }
-
     .tab-panel { display: none; animation: fadeIn 0.2s ease; }
     .tab-panel.active { display: block; }
 
@@ -363,7 +309,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Reusable Card Styles */
     .card {
       background-color: var(--surface-white);
       border: 1px solid var(--khaki-border);
@@ -381,31 +326,20 @@
       gap: 8px;
     }
 
-    .card-title {
-      font-size: 19px;
-      font-style: italic;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
+    .card-title { font-size: 27px; line-height: 1.05; }
 
     .badge {
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 13px;
+      font-family: var(--font-body);
+      font-size: 11px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
     }
-
     .badge-khaki { background: var(--khaki-pale); color: var(--espresso); border: 1px solid var(--khaki-border); }
     .badge-gold { background: var(--gold-tint); color: var(--gold-dark); border: 1px solid rgba(197, 160, 89, 0.55); }
-    .badge-sage { background: var(--sage-bg); color: var(--sage); }
-    .badge-alert { background: var(--terracotta-bg); color: var(--terracotta); }
 
-    /* TAB 1: Hero Khaki/Light Brown Card */
     .hero-card {
       background: linear-gradient(145deg, #EDE3CE 0%, #D9C9AD 100%);
       color: var(--text-main);
@@ -417,32 +351,20 @@
     }
 
     .hero-label {
-      font-size: 14px;
-      font-style: italic;
-      letter-spacing: 0.05em;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
       color: var(--espresso-muted);
       font-weight: 700;
     }
-
     .hero-surplus {
-      font-size: 38px;
-      font-style: italic;
-      font-weight: 700;
-      letter-spacing: 0.01em;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin: 4px 0 14px;
     }
-    .hero-surplus.positive {
-      background: linear-gradient(135deg, #4E7A5B 0%, #B88E2D 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero-surplus.negative {
-      background: linear-gradient(135deg, #A65248 0%, #9D7421 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+    .hero-surplus.positive { color: var(--sage); }
+    .hero-surplus.negative { color: var(--terracotta); }
 
     .hero-grid {
       display: grid;
@@ -452,10 +374,9 @@
       border-top: 1px solid rgba(157, 116, 33, 0.28);
     }
 
-    .hero-stat-label { font-size: 12px; font-style: italic; color: var(--espresso-muted); font-weight: 600; }
-    .hero-stat-val { font-size: 18px; font-style: italic; font-weight: 700; color: var(--text-main); margin-top: 2px; }
+    .hero-stat-label { font-size: 10px; text-transform: uppercase; color: var(--espresso-muted); font-weight: 700; }
+    .hero-stat-val { font-size: 16px; font-weight: 800; color: var(--text-main); margin-top: 2px; }
 
-    /* Paycheck Split Rows */
     .split-row {
       display: flex;
       align-items: center;
@@ -468,16 +389,15 @@
     }
     .split-row:last-child { margin-bottom: 0; }
     .split-row.highlight { background: var(--gold-tint); border-color: var(--gold-flat); }
-    .split-info strong { display: block; font-size: 16px; font-style: italic; color: var(--text-main); font-weight: 700; }
-    .split-info span { font-size: 13px; font-style: italic; color: var(--text-muted); }
+    .split-info strong { display: block; font-size: 13px; color: var(--text-main); font-weight: 700; }
+    .split-info span { font-size: 11px; color: var(--text-muted); }
     .split-amount { text-align: right; }
-    .split-amount strong { display: block; font-size: 19px; font-style: italic; font-weight: 700; color: var(--gold-dark); }
-    .split-amount span { font-size: 12px; font-style: italic; color: var(--text-muted); font-weight: 600; }
+    .split-amount strong { display: block; font-size: 16px; font-weight: 800; color: var(--gold-dark); }
+    .split-amount span { font-size: 10px; color: var(--text-muted); font-weight: 600; }
 
-    /* Stacked Visual Bar Chart */
     .stacked-bar {
       width: 100%;
-      height: 16px;
+      height: 15px;
       background-color: var(--khaki-soft);
       border-radius: 999px;
       overflow: hidden;
@@ -494,8 +414,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px 12px;
-      font-size: 14px;
-      font-style: italic;
+      font-size: 11px;
       color: var(--text-muted);
       margin-bottom: 12px;
     }
@@ -508,12 +427,10 @@
       justify-content: space-between;
       padding: 8px 0;
       border-bottom: 1px dashed var(--khaki-border);
-      font-size: 15px;
-      font-style: italic;
+      font-size: 13px;
     }
     .category-row:last-child { border-bottom: none; padding-bottom: 0; }
 
-    /* Extra Paycheck Callout Card */
     .extra-card {
       background: linear-gradient(135deg, #F6EED9 0%, #EAE0C8 100%);
       border: 1.5px solid var(--gold-flat);
@@ -521,10 +438,9 @@
       padding: 16px;
       margin-bottom: 14px;
     }
-    .extra-card-amount { font-size: 27px; font-style: italic; font-weight: 700; margin: 4px 0 6px; }
-    .extra-card p { font-size: 14px; font-style: italic; color: var(--espresso-muted); }
+    .extra-card-amount { font-size: 24px; font-weight: 800; color: var(--gold-dark); margin: 4px 0 6px; }
+    .extra-card p { font-size: 12px; color: var(--espresso-muted); }
 
-    /* TAB 2: Expenses (Sliders) */
     .sticky-surplus-bar {
       position: sticky;
       top: 134px;
@@ -539,49 +455,21 @@
       justify-content: space-between;
       margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
-      font-size: 15px;
-      font-style: italic;
-      font-weight: 700;
-    }
-
-    .slider-group-title {
-      font-size: 13px;
-      font-style: italic;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      font-weight: 700;
-      margin: 6px 0 8px 4px;
+      font-size: 12px;
+      font-weight: 800;
     }
 
     .slider-item { padding: 11px 0; border-bottom: 1px solid var(--khaki-pale); }
     .slider-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .slider-label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-
-    .slider-name {
-      font-size: 16px;
-      font-style: italic;
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .slider-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; }
+    .slider-name { font-size: 13px; font-weight: 700; color: var(--text-main); }
     .slider-value-badge {
       background: var(--gold-tint);
       border: 1px solid var(--gold-flat);
       color: var(--gold-dark);
-      font-size: 14px;
-      font-style: italic;
-      font-weight: 700;
-      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
@@ -592,12 +480,11 @@
       width: 22px;
       height: 22px;
       border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    /* Custom Metallic Gold Range Sliders */
     input[type="range"].gold-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -608,7 +495,6 @@
       outline: none;
       cursor: pointer;
     }
-
     input[type="range"].gold-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -620,7 +506,6 @@
       box-shadow: 0 2px 6px rgba(108, 88, 66, 0.3);
       cursor: pointer;
     }
-
     input[type="range"].gold-slider::-moz-range-thumb {
       width: 22px;
       height: 22px;
@@ -631,25 +516,6 @@
       cursor: pointer;
     }
 
-    .btn-secondary {
-      background: var(--khaki-pale);
-      color: var(--text-main);
-      border: 1px solid var(--khaki-mid);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* TAB 3: Goals */
     .goal-card {
       background: var(--surface-white);
       border: 1px solid var(--khaki-border);
@@ -658,91 +524,46 @@
       margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
     }
-
     .goal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
-    .goal-name { font-size: 19px; font-style: italic; font-weight: 700; color: var(--text-main); }
-    .goal-meta { font-size: 13px; font-style: italic; color: var(--text-muted); margin-top: 2px; }
-
-    .progress-track {
-      width: 100%;
-      height: 12px;
-      background: var(--khaki-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #B88E2D 0%, #E5C45E 100%);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .goal-stats {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      font-style: italic;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 10px;
-    }
-
+    .goal-name { font-size: 15px; font-weight: 800; color: var(--text-main); }
+    .goal-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .progress-track { width: 100%; height: 12px; background: var(--khaki-soft); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #B88E2D 0%, #E5C45E 100%); border-radius: 999px; transition: width 0.3s ease; }
+    .goal-stats { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-main); margin-bottom: 10px; }
     .goal-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .btn-chip {
       background: var(--khaki-pale);
       border: 1px solid var(--khaki-border);
       color: var(--text-main);
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 13px;
+      font-family: var(--font-body);
+      font-size: 11px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
     .btn-chip.accent {
       background: linear-gradient(135deg, #F3DE9A 0%, #C59B27 100%);
-      color: #FAF6EE;
+      color: #4A3C30;
       border-color: #B88E2D;
     }
 
-    /* TAB 4: AI Chat */
-    .chat-container { display: flex; flex-direction: column; height: calc(100vh - 245px); min-height: 420px; }
-
-    .key-row { display: flex; gap: 6px; margin-bottom: 8px; }
-    .key-input {
-      flex: 1;
-      background: var(--bg-ivory);
-      border: 1.5px solid var(--khaki-border);
-      border-radius: 12px;
-      padding: 8px 11px;
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 14px;
-      color: var(--text-main);
-      outline: none;
-    }
-
+    .chat-container { display: flex; flex-direction: column; height: calc(100vh - 235px); min-height: 400px; }
     .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
     .chip-row::-webkit-scrollbar { display: none; }
-
     .prompt-chip {
       flex-shrink: 0;
       background: var(--gold-tint);
       border: 1px solid var(--gold-flat);
       color: var(--gold-dark);
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 14px;
+      font-family: var(--font-body);
+      font-size: 11px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
-
     .chat-messages {
       flex: 1;
       overflow-y: auto;
@@ -753,23 +574,21 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: inset 0 2px 6px rgba(108, 88, 66, 0.04);
     }
-
     .bubble {
       max-width: 86%;
-      padding: 10px 14px;
+      padding: 10px 13px;
       border-radius: 16px;
-      font-size: 16px;
-      font-style: italic;
-      line-height: 1.4;
+      font-size: 13px;
+      line-height: 1.45;
       white-space: pre-wrap;
       word-wrap: break-word;
     }
     .bubble.user {
       align-self: flex-end;
       background: linear-gradient(135deg, #E3D6BE 0%, #C8A23B 100%);
-      color: #FAF6EE;
+      color: #4A3C30;
+      font-weight: 700;
       border: 1px solid #B88E2D;
       border-bottom-right-radius: 4px;
     }
@@ -780,7 +599,6 @@
       border: 1px solid var(--khaki-border);
       border-bottom-left-radius: 4px;
     }
-
     .ai-action-card {
       align-self: flex-start;
       max-width: 92%;
@@ -788,53 +606,46 @@
       border: 1.5px solid var(--gold-flat);
       border-radius: 16px;
       padding: 11px 13px;
-      box-shadow: var(--shadow-sm);
     }
     .ai-action-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .ai-action-title { font-size: 13px; font-style: italic; font-weight: 700; color: var(--gold-dark); }
-    .ai-action-list { list-style: none; font-size: 14px; font-style: italic; color: var(--text-main); font-weight: 600; margin-bottom: 8px; }
-    .ai-action-list li { padding: 2px 0; }
+    .ai-action-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-dark); }
+    .ai-action-list { list-style: none; font-size: 12px; color: var(--text-main); font-weight: 600; margin-bottom: 8px; }
     .ai-undo-btn {
       background: linear-gradient(135deg, #D4AF37 0%, #9E741E 100%);
       color: #FAF6EE;
       border: 1px solid #B88E2D;
       border-radius: 999px;
       padding: 4px 11px;
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 13px;
+      font-family: var(--font-body);
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
-
+    .ai-undo-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .chat-form { display: flex; gap: 8px; margin-top: 10px; }
     .chat-input {
       flex: 1;
       background: var(--surface-white);
       border: 1.5px solid var(--khaki-mid);
       border-radius: 14px;
-      padding: 12px 14px;
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 16px;
+      padding: 11px 14px;
+      font-family: var(--font-body);
+      font-size: 13px;
       color: var(--text-main);
       outline: none;
     }
-    .chat-input:focus { border-color: var(--gold-flat); }
     .chat-send {
       background: linear-gradient(135deg, #F3DE9A 0%, #C59B27 100%);
-      color: #FAF6EE;
+      color: #4A3C30;
       border: 1px solid #B88E2D;
       border-radius: 14px;
       padding: 0 18px;
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 16px;
-      font-weight: 700;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    /* Fixed Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -851,7 +662,6 @@
       z-index: 40;
       box-shadow: 0 -4px 18px rgba(108, 88, 66, 0.08);
     }
-
     .nav-btn {
       background: none;
       border: none;
@@ -859,20 +669,16 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 14px;
+      font-family: var(--font-body);
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
       padding: 4px 0;
-      transition: color 0.15s ease;
     }
-    .nav-btn .nav-icon { font-size: 18px; line-height: 1; }
+    .nav-btn .nav-icon { font-size: 16px; line-height: 1; }
     .nav-btn.active { color: var(--gold-dark); }
-    .nav-btn.active .nav-icon { transform: scale(1.1); }
 
-    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -884,7 +690,6 @@
       padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-
     .modal-box {
       background: var(--surface-white);
       border: 1.5px solid var(--gold-flat);
@@ -894,43 +699,22 @@
       padding: 20px;
       box-shadow: var(--shadow-md);
     }
-
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-header h3 { font-size: 21px; font-style: italic; font-weight: 700; }
-    .modal-close {
-      background: var(--khaki-pale);
-      border: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      font-weight: 700;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
+    .modal-header h3 { font-size: 29px; line-height: 1; }
+    .modal-close { background: var(--khaki-pale); border: none; width: 28px; height: 28px; border-radius: 50%; font-weight: 700; color: var(--text-main); cursor: pointer; }
     .form-field { margin-bottom: 12px; }
-    .form-field label {
-      display: block;
-      font-size: 13px;
-      font-style: italic;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
+    .form-field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
     .form-field input, .form-field select {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid var(--khaki-border);
       border-radius: var(--radius-sm);
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
       color: var(--text-main);
       background: var(--bg-ivory);
       outline: none;
     }
-    .form-field input:focus, .form-field select:focus { border-color: var(--gold-flat); background: #FFFFFF; }
-
     .checkbox-row {
       display: flex;
       align-items: center;
@@ -939,20 +723,16 @@
       border: 1px solid var(--khaki-border);
       padding: 10px;
       border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-style: italic;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--text-main);
       margin-bottom: 12px;
     }
-
     .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
-    .btn-modal { flex: 1; padding: 11px; border-radius: var(--radius-sm); font-family: var(--font-sans); font-style: italic; font-size: 16px; font-weight: 700; border: none; cursor: pointer; }
+    .btn-modal { flex: 1; padding: 11px; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 13px; font-weight: 800; border: none; cursor: pointer; }
     .btn-cancel { background: var(--khaki-pale); color: var(--text-main); }
-    .btn-save { background: linear-gradient(135deg, #F3DE9A, #B88E2D); color: #FAF6EE; }
+    .btn-save { background: linear-gradient(135deg, #F3DE9A, #B88E2D); color: #4A3C30; }
     .btn-danger { background: var(--terracotta-bg); color: var(--terracotta); flex: 0.6; }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 16px;
@@ -963,9 +743,8 @@
       border: 1px solid #F3DE9A;
       padding: 9px 18px;
       border-radius: 999px;
-      font-family: var(--font-sans);
-      font-style: italic;
-      font-size: 15px;
+      font-family: var(--font-body);
+      font-size: 12px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
@@ -977,7 +756,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Sticky Minimalist Khaki / Light Brown Header -->
     <header class="app-header">
       <div class="header-top">
         <div class="brand">
@@ -993,9 +771,9 @@
       <div class="header-summary">
         <div>
           <div class="header-summary-label">Total Monthly Take-Home</div>
-          <div class="header-summary-value" id="headerMonthlyIncome">$3,400</div>
+          <div class="header-summary-value" id="headerMonthlyIncome">$0</div>
         </div>
-        <span class="badge badge-gold" id="headerScheduleBadge">Biweekly</span>
+        <span class="badge badge-gold" id="headerScheduleBadge">Blank Slate</span>
       </div>
 
       <div class="income-pills" id="incomePills"></div>
@@ -1006,19 +784,19 @@
       <section id="tab-overview" class="tab-panel active">
         <div class="hero-card">
           <div class="hero-label">Monthly Surplus / Deficit</div>
-          <div class="hero-surplus positive" id="heroSurplus">+$1,070</div>
+          <div class="hero-surplus positive" id="heroSurplus">$0</div>
           <div class="hero-grid">
             <div>
               <div class="hero-stat-label">Income</div>
-              <div class="hero-stat-val" id="heroIncome">$3,400</div>
+              <div class="hero-stat-val" id="heroIncome">$0</div>
             </div>
             <div>
               <div class="hero-stat-label">Expenses</div>
-              <div class="hero-stat-val" id="heroExpenses">$2,290</div>
+              <div class="hero-stat-val" id="heroExpenses">$0</div>
             </div>
             <div>
               <div class="hero-stat-label">Savings Rate</div>
-              <div class="hero-stat-val" id="heroSavingsRate">1.2%</div>
+              <div class="hero-stat-val" id="heroSavingsRate">0.0%</div>
             </div>
           </div>
         </div>
@@ -1026,36 +804,36 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Paycheck Split Plan</h2>
-            <span class="badge badge-khaki" id="splitFreqLabel">Per Biweekly Check</span>
+            <span class="badge badge-khaki" id="splitFreqLabel">Add Income</span>
           </div>
           <div class="split-row highlight">
             <div class="split-info">
               <strong>Bill Account Transfer</strong>
-              <span>Rent, facility fee, utilities & phone</span>
+              <span>Fixed bills & recurring essentials</span>
             </div>
             <div class="split-amount">
-              <strong id="splitBillAmt">$970.00</strong>
-              <span id="splitBillMo">$1,940/mo</span>
+              <strong id="splitBillAmt">$0.00</strong>
+              <span id="splitBillMo">$0/mo</span>
             </div>
           </div>
           <div class="split-row">
             <div class="split-info">
               <strong>Savings Account</strong>
-              <span id="splitSaveDetail">$20 base + goal contributions</span>
+              <span id="splitSaveDetail">$0 base + goal contributions</span>
             </div>
             <div class="split-amount">
-              <strong id="splitSaveAmt">$70.00</strong>
-              <span id="splitSaveMo">$140/mo</span>
+              <strong id="splitSaveAmt">$0.00</strong>
+              <span id="splitSaveMo">$0/mo</span>
             </div>
           </div>
           <div class="split-row">
             <div class="split-info">
               <strong>Everyday Spending</strong>
-              <span>Groceries (~$<span id="splitGroceriesEst">175</span>) + flex cash</span>
+              <span>Groceries (~$<span id="splitGroceriesEst">0</span>) + flex cash</span>
             </div>
             <div class="split-amount">
-              <strong id="splitSpendAmt">$660.00</strong>
-              <span id="splitSpendMo">$1,320/mo</span>
+              <strong id="splitSpendAmt">$0.00</strong>
+              <span id="splitSpendMo">$0/mo</span>
             </div>
           </div>
         </div>
@@ -1063,13 +841,13 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Expense Breakdown</h2>
-            <span class="badge badge-gold" id="breakdownTotalBadge">$2,290/mo</span>
+            <span class="badge badge-gold" id="breakdownTotalBadge">$0/mo</span>
           </div>
           <div class="stacked-bar">
-            <div class="bar-seg seg-bills" id="barBills" style="width: 57%;"></div>
-            <div class="bar-seg seg-food" id="barFood" style="width: 10%;"></div>
-            <div class="bar-seg seg-save" id="barSave" style="width: 4%;"></div>
-            <div class="bar-seg seg-flex" id="barFlex" style="width: 29%;"></div>
+            <div class="bar-seg seg-bills" id="barBills" style="width: 0%;"></div>
+            <div class="bar-seg seg-food" id="barFood" style="width: 0%;"></div>
+            <div class="bar-seg seg-save" id="barSave" style="width: 0%;"></div>
+            <div class="bar-seg seg-flex" id="barFlex" style="width: 0%;"></div>
           </div>
           <div class="legend-grid">
             <div class="legend-item"><span class="dot" style="background: var(--espresso);"></span>Fixed Bills</div>
@@ -1081,9 +859,9 @@
         </div>
 
         <div class="extra-card" id="extraPaycheckCard">
-          <div class="header-summary-label" style="color: var(--gold-dark);">3rd Paycheck Bonus Months (Biweekly)</div>
-          <div class="extra-card-amount" id="extraPaycheckTotal">$3,400 / year extra</div>
-          <p id="extraPaycheckNote">Your bill account is fully covered by 2 paychecks each month. The 2 extra paychecks each year can fast-track your Furniture goal or build an emergency cushion.</p>
+          <div class="header-summary-label" style="color: var(--gold-dark);">Bonus Paycheck Outlook</div>
+          <div class="extra-card-amount" id="extraPaycheckTotal">$0 / year extra</div>
+          <p id="extraPaycheckNote">Add a biweekly income source to calculate 3rd-paycheck bonus months automatically.</p>
         </div>
       </section>
 
@@ -1091,33 +869,651 @@
       <section id="tab-sliders" class="tab-panel">
         <div class="sticky-surplus-bar">
           <span>Live Monthly Surplus</span>
-          <span id="sliderSurplusPill" style="color: var(--sage);">+$1,070</span>
+          <span id="sliderSurplusPill" style="color: var(--sage);">$0</span>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Expenses · Core Bills & Utilities</h2>
-            <span class="badge badge-khaki" id="coreBillsTotalBadge">$1,940/mo</span>
+            <h2 class="card-title">Base Savings Per Check</h2>
+            <span class="badge badge-gold" id="baseSavingsBadge">$0/check</span>
           </div>
-          <div id="coreSlidersList"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Groceries & Base Savings</h2>
-            <span class="badge badge-gold" id="baseSavingsBadge">$20/check</span>
+          <div class="slider-item">
+            <div class="slider-label-row">
+              <span class="slider-name">Auto-Save Per Paycheck</span>
+              <span class="slider-value-badge" id="baseSavingsVal">$0</span>
+            </div>
+            <input type="range" class="gold-slider" id="baseSavingsSlider" min="0" max="500" step="5" value="0" />
           </div>
-          <div id="livingSlidersList"></div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Custom Expenses</h2>
+            <h2 class="card-title">Expenses</h2>
             <button class="btn-chip accent" id="openAddExpenseBtn" type="button">+ Add Expense</button>
           </div>
-          <div id="customSlidersList"></div>
+          <div id="slidersList"></div>
         </div>
       </section>
 
       <!-- TAB 3: GOALS -->
       <section id="tab-goals" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Savings Goals</h2>
+            <button class="btn-chip accent" id="openAddGoalBtn" type="button">+ New Goal</button>
+          </div>
+          <p class="split-info"><span>Track targets, deposits, and per-paycheck contributions.</span></p>
+        </div>
+        <div id="goalsList"></div>
+      </section>
+
+      <!-- TAB 4: AI CHAT -->
+      <section id="tab-ai" class="tab-panel">
+        <div class="chat-container">
+          <div class="chip-row">
+            <button class="prompt-chip" type="button" data-prompt="How can I optimize my budget?">Optimize budget</button>
+            <button class="prompt-chip" type="button" data-prompt="Add income Job 1600 biweekly">Add income $1,600</button>
+            <button class="prompt-chip" type="button" data-prompt="Add rent 1200 bills">Add rent $1,200</button>
+            <button class="prompt-chip" type="button" data-prompt="Add goal Emergency Fund 3000">Emergency goal</button>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <form class="chat-form" id="chatForm">
+            <input class="chat-input" id="chatInput" type="text" placeholder="e.g. Add rent 1200 bills or How is my budget?" required />
+            <button class="chat-send" id="chatSendBtn" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button class="nav-btn active" data-tab="overview" type="button">
+        <span class="nav-icon">◈</span>
+        <span>Overview</span>
+      </button>
+      <button class="nav-btn" data-tab="sliders" type="button">
+        <span class="nav-icon">✦</span>
+        <span>Expenses</span>
+      </button>
+      <button class="nav-btn" data-tab="goals" type="button">
+        <span class="nav-icon">♡</span>
+        <span>Goals</span>
+      </button>
+      <button class="nav-btn" data-tab="ai" type="button">
+        <span class="nav-icon">✧</span>
+        <span>AI Chat</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- INCOME MODAL -->
+  <div class="modal-backdrop" id="incomeModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="incomeModalTitle">Add Income</h3>
+        <button class="modal-close" type="button" data-close="incomeModal">✕</button>
+      </div>
+      <form id="incomeForm">
+        <input type="hidden" id="incomeId" />
+        <div class="form-field">
+          <label for="incomeName">Source Name</label>
+          <input id="incomeName" type="text" required placeholder="e.g., Primary Job" />
+        </div>
+        <div class="form-field">
+          <label for="incomeAmount">Amount Per Paycheck ($)</label>
+          <input id="incomeAmount" type="number" step="0.01" min="0" required />
+        </div>
+        <div class="form-field">
+          <label for="incomeFrequency">Pay Schedule</label>
+          <select id="incomeFrequency">
+            <option value="weekly">Weekly</option>
+            <option value="biweekly" selected>Biweekly</option>
+            <option value="semimonthly">Semi-monthly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+        <div class="checkbox-row">
+          <input id="incomePrimary" type="checkbox" />
+          <label for="incomePrimary" style="margin:0;cursor:pointer;">Primary paycheck for split plan</label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-modal btn-danger" id="incomeDeleteBtn" type="button" style="display:none;">Delete</button>
+          <button class="btn-modal btn-cancel" type="button" data-close="incomeModal">Cancel</button>
+          <button class="btn-modal btn-save" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EXPENSE MODAL -->
+  <div class="modal-backdrop" id="expenseModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Add Expense</h3>
+        <button class="modal-close" type="button" data-close="expenseModal">✕</button>
+      </div>
+      <form id="expenseForm">
+        <div class="form-field">
+          <label for="expenseName">Expense Name</label>
+          <input id="expenseName" type="text" required placeholder="e.g., Rent, Electric, Groceries" />
+        </div>
+        <div class="form-field">
+          <label for="expenseAmount">Monthly Amount ($)</label>
+          <input id="expenseAmount" type="number" step="1" min="0" required />
+        </div>
+        <div class="form-field">
+          <label for="expenseCategory">Category</label>
+          <select id="expenseCategory">
+            <option value="bills">Fixed Bills</option>
+            <option value="food">Groceries</option>
+            <option value="flex">Flex Cash</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-modal btn-cancel" type="button" data-close="expenseModal">Cancel</button>
+          <button class="btn-modal btn-save" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GOAL MODAL -->
+  <div class="modal-backdrop" id="goalModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>New Savings Goal</h3>
+        <button class="modal-close" type="button" data-close="goalModal">✕</button>
+      </div>
+      <form id="goalForm">
+        <div class="form-field">
+          <label for="goalName">Goal Name</label>
+          <input id="goalName" type="text" required placeholder="e.g., Emergency Fund" />
+        </div>
+        <div class="form-field">
+          <label for="goalTarget">Target ($)</label>
+          <input id="goalTarget" type="number" step="1" min="1" required />
+        </div>
+        <div class="form-field">
+          <label for="goalSaved">Saved So Far ($)</label>
+          <input id="goalSaved" type="number" step="1" min="0" value="0" />
+        </div>
+        <div class="form-field">
+          <label for="goalPerCheck">Contribution Per Check ($)</label>
+          <input id="goalPerCheck" type="number" step="1" min="0" value="0" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn-modal btn-cancel" type="button" data-close="goalModal">Cancel</button>
+          <button class="btn-modal btn-save" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'money_hq_khaki_gold_local_ai_v2';
+    const FREQ_MULT = { weekly: 4.333, biweekly: 2.167, semimonthly: 2, monthly: 1 };
+
+    function defaultState() {
+      return {
+        incomes: [],
+        expenses: [],
+        goals: [],
+        baseSavingsPerCheck: 0,
+        chat: [{
+          role: 'ai',
+          text: 'Welcome to Money HQ. No API key needed—ask me to analyze your budget or type things like "Add income Job 1600 biweekly", "Add rent 1200 bills", or "Add goal Emergency Fund 3000".'
+        }],
+        undoStack: []
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const p = JSON.parse(raw);
+        return {
+          incomes: Array.isArray(p.incomes) ? p.incomes : [],
+          expenses: Array.isArray(p.expenses) ? p.expenses : [],
+          goals: Array.isArray(p.goals) ? p.goals : [],
+          baseSavingsPerCheck: Number(p.baseSavingsPerCheck) || 0,
+          chat: Array.isArray(p.chat) && p.chat.length ? p.chat : defaultState().chat,
+          undoStack: Array.isArray(p.undoStack) ? p.undoStack : []
+        };
+      } catch (_) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function fmtMoney(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+    function fmtMoney2(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + tab));
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
+    document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+      bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+    });
+
+    document.getElementById('openAddIncomeBtn').addEventListener('click', () => {
+      document.getElementById('incomeModalTitle').textContent = 'Add Income';
+      document.getElementById('incomeId').value = '';
+      document.getElementById('incomeName').value = '';
+      document.getElementById('incomeAmount').value = '';
+      document.getElementById('incomeFrequency').value = 'biweekly';
+      document.getElementById('incomePrimary').checked = state.incomes.length === 0;
+      document.getElementById('incomeDeleteBtn').style.display = 'none';
+      openModal('incomeModal');
+    });
+
+    document.getElementById('incomeDeleteBtn').addEventListener('click', () => {
+      const id = document.getElementById('incomeId').value;
+      state.incomes = state.incomes.filter((i) => i.id !== id);
+      saveState();
+      closeModal('incomeModal');
+      render();
+      showToast('Income removed');
+    });
+
+    document.getElementById('incomeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('incomeId').value || 'inc_' + Date.now();
+      const entry = {
+        id,
+        name: document.getElementById('incomeName').value.trim(),
+        amount: Math.max(0, Number(document.getElementById('incomeAmount').value) || 0),
+        frequency: document.getElementById('incomeFrequency').value,
+        primary: document.getElementById('incomePrimary').checked
+      };
+      if (entry.primary) state.incomes.forEach((i) => { i.primary = false; });
+      const idx = state.incomes.findIndex((i) => i.id === id);
+      if (idx >= 0) state.incomes[idx] = entry;
+      else state.incomes.push(entry);
+      if (!state.incomes.some((i) => i.primary) && state.incomes.length) state.incomes[0].primary = true;
+      saveState();
+      closeModal('incomeModal');
+      render();
+      showToast('Income saved');
+    });
+
+    document.getElementById('openAddExpenseBtn').addEventListener('click', () => {
+      document.getElementById('expenseName').value = '';
+      document.getElementById('expenseAmount').value = '';
+      document.getElementById('expenseCategory').value = 'bills';
+      openModal('expenseModal');
+    });
+
+    document.getElementById('expenseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.expenses.push({
+        id: 'exp_' + Date.now(),
+        name: document.getElementById('expenseName').value.trim(),
+        amount: Math.max(0, Number(document.getElementById('expenseAmount').value) || 0),
+        category: document.getElementById('expenseCategory').value
+      });
+      saveState();
+      closeModal('expenseModal');
+      render();
+      showToast('Expense added');
+    });
+
+    const baseSlider = document.getElementById('baseSavingsSlider');
+    baseSlider.addEventListener('input', (e) => {
+      state.baseSavingsPerCheck = Number(e.target.value) || 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById('openAddGoalBtn').addEventListener('click', () => {
+      document.getElementById('goalName').value = '';
+      document.getElementById('goalTarget').value = '';
+      document.getElementById('goalSaved').value = '0';
+      document.getElementById('goalPerCheck').value = '0';
+      openModal('goalModal');
+    });
+
+    document.getElementById('goalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.goals.push({
+        id: 'goal_' + Date.now(),
+        name: document.getElementById('goalName').value.trim(),
+        target: Math.max(1, Number(document.getElementById('goalTarget').value) || 1),
+        saved: Math.max(0, Number(document.getElementById('goalSaved').value) || 0),
+        perCheck: Math.max(0, Number(document.getElementById('goalPerCheck').value) || 0)
+      });
+      saveState();
+      closeModal('goalModal');
+      render();
+      showToast('Goal added');
+    });
+
+    function pushUndo(label) {
+      state.undoStack.push({
+        id: 'u_' + Date.now(),
+        label,
+        snapshot: JSON.stringify({
+          incomes: state.incomes,
+          expenses: state.expenses,
+          goals: state.goals,
+          baseSavingsPerCheck: state.baseSavingsPerCheck
+        }),
+        undone: false
+      });
+    }
+
+    window.undoAiAction = function (undoId) {
+      const item = state.undoStack.find((u) => u.id === undoId);
+      if (!item || item.undone) return;
+      const snap = JSON.parse(item.snapshot);
+      state.incomes = snap.incomes;
+      state.expenses = snap.expenses;
+      state.goals = snap.goals;
+      state.baseSavingsPerCheck = snap.baseSavingsPerCheck;
+      item.undone = true;
+      state.chat.push({ role: 'ai', text: 'Reverted: ' + item.label });
+      saveState();
+      render();
+      showToast('Action undone');
+    };
+
+    function handleLocalAi(userText) {
+      const clean = userText.trim();
+      const lower = clean.toLowerCase();
+      state.chat.push({ role: 'user', text: clean });
+
+      const numMatch = clean.match(/\$?\s*([\d,]+(?:\.\d+)?)/);
+      const amount = numMatch ? Number(numMatch[1].replace(/,/g, '')) : null;
+      const t = computeTotals();
+
+      let reply = '';
+      let actionMeta = null;
+
+      if (/add\s+income/i.test(lower) && amount !== null) {
+        const freq = lower.includes('weekly') && !lower.includes('biweekly') ? 'weekly'
+          : lower.includes('semi') ? 'semimonthly'
+          : lower.includes('monthly') ? 'monthly' : 'biweekly';
+        const name = clean
+          .replace(/add\s+income/i, '')
+          .replace(/\$?\s*[\d,]+(?:\.\d+)?/, '')
+          .replace(/biweekly|semimonthly|semi-monthly|weekly|monthly/gi, '')
+          .trim() || 'Income';
+        pushUndo('Added income ' + name);
+        state.incomes.push({
+          id: 'inc_' + Date.now(),
+          name,
+          amount,
+          frequency: freq,
+          primary: state.incomes.length === 0
+        });
+        reply = `Added income "${name}" at ${fmtMoney(amount)} (${freq}).`;
+        actionMeta = { undoId: state.undoStack[state.undoStack.length - 1].id, items: [`Income: ${name} — ${fmtMoney(amount)}/${freq}`] };
+      } else if (/add\s+goal|create.*goal/i.test(lower) && amount !== null) {
+        const name = clean
+          .replace(/add\s+goal|create\s+(an?\s+)?goal/i, '')
+          .replace(/\$?\s*[\d,]+(?:\.\d+)?/, '')
+          .replace(/\b(of|for|target|saving)\b/gi, '')
+          .trim() || 'Savings Goal';
+        pushUndo('Added goal ' + name);
+        state.goals.push({
+          id: 'goal_' + Date.now(),
+          name,
+          target: amount,
+          saved: 0,
+          perCheck: Math.round(amount / 12)
+        });
+        reply = `Created goal "${name}" with a target of ${fmtMoney(amount)}.`;
+        actionMeta = { undoId: state.undoStack[state.undoStack.length - 1].id, items: [`Goal: ${name} — target ${fmtMoney(amount)}`] };
+      } else if (/base\s*saving|auto.?save/i.test(lower) && amount !== null) {
+        pushUndo('Updated base savings');
+        state.baseSavingsPerCheck = amount;
+        reply = `Updated your auto-save to ${fmtMoney(amount)} per paycheck.`;
+        actionMeta = { undoId: state.undoStack[state.undoStack.length - 1].id, items: [`Base savings: ${fmtMoney(amount)}/check`] };
+      } else if (/^add\s+/i.test(lower) && amount !== null) {
+        const cat = /grocer|food|meal/i.test(lower) ? 'food' : /flex|fun|eat\s*out|dining|shop/i.test(lower) ? 'flex' : 'bills';
+        const name = clean
+          .replace(/^add\s+/i, '')
+          .replace(/\$?\s*[\d,]+(?:\.\d+)?/, '')
+          .replace(/\b(bills?|fixed|food|groceries|flex|cash|per\s*mo|\/mo|monthly|under)\b/gi, '')
+          .trim() || 'Expense';
+        pushUndo('Added expense ' + name);
+        state.expenses.push({ id: 'exp_' + Date.now(), name, amount, category: cat });
+        reply = `Added "${name}" (${fmtMoney(amount)}/mo) under ${cat === 'bills' ? 'Fixed Bills' : cat === 'food' ? 'Groceries' : 'Flex Cash'}.`;
+        actionMeta = { undoId: state.undoStack[state.undoStack.length - 1].id, items: [`Expense: ${name} — ${fmtMoney(amount)}/mo (${cat})`] };
+      } else if (/optim|advice|tip|help|how|summary|budget/i.test(lower)) {
+        if (t.monthlyIncome <= 0) {
+          reply = 'Start by adding an income source (tap "+ Add Income" at the top or type "Add income Job 1600 biweekly"). Once your income is in, I can calculate your surplus, savings rate, and paycheck split.';
+        } else if (t.surplus < 0) {
+          reply = `Your monthly deficit is ${fmtMoney(t.surplus)} (Income ${fmtMoney(t.monthlyIncome)} vs. Expenses ${fmtMoney(t.monthlyExpenses)} + Savings ${fmtMoney(t.savingsMo)}). Consider lowering your highest flex expense or temporarily reducing base savings per check.`;
+        } else {
+          const biggest = state.expenses.slice().sort((a, b) => b.amount - a.amount)[0];
+          reply = `Summary: ${fmtMoney(t.monthlyIncome)}/mo in, ${fmtMoney(t.monthlyExpenses)}/mo expenses, ${fmtMoney(t.savingsMo)}/mo saved (${t.savingsRate.toFixed(1)}% savings rate), leaving a +${fmtMoney(t.surplus)}/mo surplus.` +
+            (biggest ? ` Your largest expense is ${biggest.name} (${fmtMoney(biggest.amount)}/mo).` : '') +
+            ` You could put part of your surplus toward a savings goal.`;
+        }
+      } else {
+        reply = `Right now your monthly income is ${fmtMoney(t.monthlyIncome)}, expenses are ${fmtMoney(t.monthlyExpenses)}, and surplus is ${fmtMoney(t.surplus)}. Try: "Add income Job 1600 biweekly", "Add rent 1200 bills", "Add goal Emergency Fund 3000", or "Optimize budget".`;
+      }
+
+      state.chat.push({ role: 'ai', text: reply, action: actionMeta });
+      saveState();
+      render();
+    }
+
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      handleLocalAi(val);
+    });
+
+    document.querySelectorAll('.prompt-chip').forEach((chip) => {
+      chip.addEventListener('click', () => handleLocalAi(chip.dataset.prompt));
+    });
+
+    function computeTotals() {
+      const monthlyIncome = state.incomes.reduce((s, i) => s + i.amount * (FREQ_MULT[i.frequency] || 1), 0);
+      const billsMo = state.expenses.filter((e) => e.category === 'bills').reduce((s, e) => s + e.amount, 0);
+      const foodMo = state.expenses.filter((e) => e.category === 'food').reduce((s, e) => s + e.amount, 0);
+      const flexMo = state.expenses.filter((e) => e.category === 'flex').reduce((s, e) => s + e.amount, 0);
+      const monthlyExpenses = billsMo + foodMo + flexMo;
+      const primary = state.incomes.find((i) => i.primary) || state.incomes[0] || null;
+      const checksPerMo = primary ? (FREQ_MULT[primary.frequency] || 2.167) : 2.167;
+      const goalMo = state.goals.reduce((s, g) => s + g.perCheck * checksPerMo, 0);
+      const baseSaveMo = state.baseSavingsPerCheck * checksPerMo;
+      const savingsMo = baseSaveMo + goalMo;
+      const surplus = monthlyIncome - monthlyExpenses - savingsMo;
+      const savingsRate = monthlyIncome > 0 ? (savingsMo / monthlyIncome) * 100 : 0;
+      const bonusAnnual = primary && primary.frequency === 'biweekly' ? primary.amount * 2 : 0;
+      return { primary, checksPerMo, monthlyIncome, billsMo, foodMo, flexMo, monthlyExpenses, baseSaveMo, goalMo, savingsMo, surplus, savingsRate, bonusAnnual };
+    }
+
+    function render() {
+      const t = computeTotals();
+      document.getElementById('headerMonthlyIncome').textContent = fmtMoney(t.monthlyIncome);
+      document.getElementById('headerScheduleBadge').textContent = t.primary ? t.primary.frequency : 'Blank Slate';
+
+      const pills = document.getElementById('incomePills');
+      pills.innerHTML = '';
+      state.incomes.forEach((inc) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'income-pill' + (inc.primary ? ' primary' : '');
+        btn.textContent = `${inc.name}: ${fmtMoney(inc.amount)} (${inc.frequency})`;
+        btn.addEventListener('click', () => {
+          document.getElementById('incomeModalTitle').textContent = 'Edit Income';
+          document.getElementById('incomeId').value = inc.id;
+          document.getElementById('incomeName').value = inc.name;
+          document.getElementById('incomeAmount').value = inc.amount;
+          document.getElementById('incomeFrequency').value = inc.frequency;
+          document.getElementById('incomePrimary').checked = inc.primary;
+          document.getElementById('incomeDeleteBtn').style.display = 'inline-block';
+          openModal('incomeModal');
+        });
+        pills.appendChild(btn);
+      });
+
+      const surplusEl = document.getElementById('heroSurplus');
+      surplusEl.textContent = (t.surplus > 0 ? '+' : '') + fmtMoney(t.surplus);
+      surplusEl.className = 'hero-surplus ' + (t.surplus >= 0 ? 'positive' : 'negative');
+      document.getElementById('heroIncome').textContent = fmtMoney(t.monthlyIncome);
+      document.getElementById('heroExpenses').textContent = fmtMoney(t.monthlyExpenses);
+      document.getElementById('heroSavingsRate').textContent = t.savingsRate.toFixed(1) + '%';
+
+      document.getElementById('splitFreqLabel').textContent = t.primary ? `Per ${t.primary.frequency} check` : 'Add Income';
+      document.getElementById('splitBillAmt').textContent = fmtMoney2(t.billsMo / t.checksPerMo);
+      document.getElementById('splitBillMo').textContent = fmtMoney(t.billsMo) + '/mo';
+      document.getElementById('splitSaveDetail').textContent = `${fmtMoney(state.baseSavingsPerCheck)} base + goals`;
+      document.getElementById('splitSaveAmt').textContent = fmtMoney2(t.savingsMo / t.checksPerMo);
+      document.getElementById('splitSaveMo').textContent = fmtMoney(t.savingsMo) + '/mo';
+      document.getElementById('splitGroceriesEst').textContent = Math.round(t.foodMo / t.checksPerMo);
+      document.getElementById('splitSpendAmt').textContent = fmtMoney2((t.foodMo + t.flexMo) / t.checksPerMo);
+      document.getElementById('splitSpendMo').textContent = fmtMoney(t.foodMo + t.flexMo) + '/mo';
+
+      const totalAlloc = Math.max(1, t.billsMo + t.foodMo + t.savingsMo + t.flexMo);
+      document.getElementById('barBills').style.width = ((t.billsMo / totalAlloc) * 100) + '%';
+      document.getElementById('barFood').style.width = ((t.foodMo / totalAlloc) * 100) + '%';
+      document.getElementById('barSave').style.width = ((t.savingsMo / totalAlloc) * 100) + '%';
+      document.getElementById('barFlex').style.width = ((t.flexMo / totalAlloc) * 100) + '%';
+      document.getElementById('breakdownTotalBadge').textContent = fmtMoney(t.monthlyExpenses) + '/mo';
+      document.getElementById('categorySummaryList').innerHTML = state.expenses.length
+        ? state.expenses.map((e) => `<div class="category-row"><span>${e.name}</span><strong>${fmtMoney(e.amount)}/mo</strong></div>`).join('')
+        : '<div class="category-row"><span>No expenses added yet</span><strong>$0/mo</strong></div>';
+
+      document.getElementById('extraPaycheckTotal').textContent = fmtMoney(t.bonusAnnual) + ' / year extra';
+      document.getElementById('extraPaycheckNote').textContent = t.bonusAnnual > 0
+        ? 'Two 3rd-paycheck bonus months per year can accelerate your goals.'
+        : 'Add a biweekly income source to calculate 3rd-paycheck bonus months automatically.';
+
+      baseSlider.value = state.baseSavingsPerCheck;
+      document.getElementById('baseSavingsVal').textContent = fmtMoney(state.baseSavingsPerCheck);
+      document.getElementById('baseSavingsBadge').textContent = fmtMoney(state.baseSavingsPerCheck) + '/check';
+      document.getElementById('sliderSurplusPill').textContent = (t.surplus > 0 ? '+' : '') + fmtMoney(t.surplus);
+
+      const slidersList = document.getElementById('slidersList');
+      slidersList.innerHTML = '';
+      if (!state.expenses.length) {
+        slidersList.innerHTML = '<div class="split-info"><span>Tap + Add Expense to create a slider.</span></div>';
+      } else {
+        state.expenses.forEach((exp) => {
+          const item = document.createElement('div');
+          item.className = 'slider-item';
+          const maxVal = Math.max(500, Math.ceil((exp.amount * 2) / 50) * 50);
+          item.innerHTML = `
+            <div class="slider-label-row">
+              <span class="slider-name">${exp.name}</span>
+              <span style="display:flex;align-items:center;gap:6px;">
+                <span class="slider-value-badge">${fmtMoney(exp.amount)}</span>
+                <button class="btn-icon-del" type="button">✕</button>
+              </span>
+            </div>
+            <input type="range" class="gold-slider" min="0" max="${maxVal}" step="5" value="${exp.amount}" />
+          `;
+          item.querySelector('input').addEventListener('input', (ev) => {
+            exp.amount = Number(ev.target.value) || 0;
+            saveState();
+            render();
+          });
+          item.querySelector('.btn-icon-del').addEventListener('click', () => {
+            state.expenses = state.expenses.filter((x) => x.id !== exp.id);
+            saveState();
+            render();
+          });
+          slidersList.appendChild(item);
+        });
+      }
+
+      const goalsList = document.getElementById('goalsList');
+      goalsList.innerHTML = '';
+      state.goals.forEach((g) => {
+        const pct = Math.min(100, (g.saved / g.target) * 100);
+        const card = document.createElement('div');
+        card.className = 'goal-card';
+        card.innerHTML = `
+          <div class="goal-top">
+            <div>
+              <div class="goal-name">${g.name}</div>
+              <div class="goal-meta">${fmtMoney(g.perCheck)} per paycheck</div>
+            </div>
+            <span class="badge badge-gold">${pct.toFixed(0)}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="goal-stats"><span>${fmtMoney(g.saved)} saved</span><span>Target ${fmtMoney(g.target)}</span></div>
+          <div class="goal-actions">
+            <button class="btn-chip accent" type="button">+ $50</button>
+            <button class="btn-chip" type="button">Delete</button>
+          </div>
+        `;
+        card.querySelector('.accent').addEventListener('click', () => {
+          g.saved = Math.min(g.target, g.saved + 50);
+          saveState();
+          render();
+        });
+        card.querySelectorAll('.btn-chip')[1].addEventListener('click', () => {
+          state.goals = state.goals.filter((x) => x.id !== g.id);
+          saveState();
+          render();
+        });
+        goalsList.appendChild(card);
+      });
+
+      const chatBox = document.getElementById('chatMessages');
+      chatBox.innerHTML = '';
+      state.chat.forEach((msg) => {
+        const b = document.createElement('div');
+        b.className = 'bubble ' + msg.role;
+        b.textContent = msg.text;
+        chatBox.appendChild(b);
+        if (msg.action) {
+          const undoItem = state.undoStack.find((u) => u.id === msg.action.undoId);
+          const card = document.createElement('div');
+          card.className = 'ai-action-card';
+          card.innerHTML = `
+            <div class="ai-action-header">
+              <span class="ai-action-title">Applied Update</span>
+              <button class="ai-undo-btn" type="button" ${undoItem && undoItem.undone ? 'disabled' : ''} onclick="undoAiAction('${msg.action.undoId}')">
+                ${undoItem && undoItem.undone ? 'Undone' : 'Undo'}
+              </button>
+            </div>
+            <ul class="ai-action-list">${(msg.action.items || []).map((i) => `<li>${i}</li>`).join('')}</ul>
+          `;
+          chatBox.appendChild(card);
+        }
+      });
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    render();
+  </script>
+</body>
+</html>
