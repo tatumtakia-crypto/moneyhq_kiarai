@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#2C261E" />
+  <meta name="theme-color" content="#E8DFCA" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Money HQ" />
   <title>Money HQ — Personal Budget App</title>
 
-  <!-- Inline SVG Favicon matching Espresso + Champagne Gold design tokens -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Cute Khaki + Metallic Gold Cursive Inline SVG Favicon -->
   <link
     id="favicon-svg"
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232C261E'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-size='22' font-weight='800' fill='%23D4AF37'%3EHQ%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF3C4'/%3E%3Cstop offset='35%25' stop-color='%23D4AF37'/%3E%3Cstop offset='72%25' stop-color='%23B88E2D'/%3E%3Cstop offset='100%25' stop-color='%23F3D98B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='22' fill='%23EFE7D6'/%3E%3Crect x='4' y='4' width='56' height='56' rx='18' fill='%23F8F3E8' stroke='url(%23mg)' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23mg)' stroke-width='1.2' stroke-dasharray='3,2.5'/%3E%3Cpath d='M50 13 C50.8 15.6 52.4 17.2 55 18 C52.4 18.8 50.8 20.4 50 23 C49.2 20.4 47.6 18.8 45 18 C47.6 17.2 49.2 15.6 50 13 Z' fill='url(%23mg)'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Great Vibes,cursive' font-style='italic' font-size='27' fill='url(%23mg)'%3EHQ%3C/text%3E%3C/svg%3E"
   />
   <!-- Populated at runtime with a 512x512 Canvas-rendered PNG for iOS Home Screen -->
   <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
@@ -32,43 +36,86 @@
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        // Deep espresso gradient background
+        function roundedRectPath(x, y, w, h, r) {
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(x, y, w, h, r);
+          } else {
+            ctx.rect(x, y, w, h);
+          }
+        }
+
+        // Warm minimalist khaki / light brown backdrop
         const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-        bgGrad.addColorStop(0, '#2C261E');
-        bgGrad.addColorStop(1, '#3D352A');
+        bgGrad.addColorStop(0, '#F5EFE2');
+        bgGrad.addColorStop(0.55, '#E8DEC8');
+        bgGrad.addColorStop(1, '#D7C8AE');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, size, size);
 
-        // Khaki & gold inner frame
+        // Metallic gold gradient
+        const goldGrad = ctx.createLinearGradient(64, 64, size - 64, size - 64);
+        goldGrad.addColorStop(0, '#FFF2BE');
+        goldGrad.addColorStop(0.28, '#D4AF37');
+        goldGrad.addColorStop(0.55, '#A67C24');
+        goldGrad.addColorStop(0.82, '#E6C667');
+        goldGrad.addColorStop(1, '#9E741E');
+
+        // Soft rounded outer frame
         const pad = 28;
-        ctx.strokeStyle = '#C5A059';
-        ctx.lineWidth = 10;
-        ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
-
-        // Center gold medallion
-        const goldGrad = ctx.createLinearGradient(118, 126, 394, 322);
-        goldGrad.addColorStop(0, '#D4AF37');
-        goldGrad.addColorStop(1, '#A6833E');
-        ctx.fillStyle = goldGrad;
-        ctx.beginPath();
-        if (typeof ctx.roundRect === 'function') {
-          ctx.roundRect(118, 126, 276, 196, 44);
-        } else {
-          ctx.rect(118, 126, 276, 196);
-        }
+        roundedRectPath(pad, pad, size - pad * 2, size - pad * 2, 118);
+        ctx.fillStyle = '#FAF6EE';
         ctx.fill();
+        ctx.strokeStyle = goldGrad;
+        ctx.lineWidth = 10;
+        ctx.stroke();
 
-        // HQ monogram
-        ctx.fillStyle = '#2C261E';
-        ctx.font = '800 108px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        // Cute scalloped-feel dashed inner halo
+        ctx.save();
+        ctx.setLineDash([14, 14]);
+        ctx.beginPath();
+        ctx.arc(size / 2, 232, 134, 0, Math.PI * 2);
+        ctx.strokeStyle = goldGrad;
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.restore();
+
+        // Center soft latte medallion
+        ctx.beginPath();
+        ctx.arc(size / 2, 232, 114, 0, Math.PI * 2);
+        ctx.fillStyle = '#EFE6D5';
+        ctx.fill();
+        ctx.strokeStyle = goldGrad;
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        // Cute 4-point sparkles in metallic gold
+        function drawSparkle(cx, cy, r) {
+          ctx.fillStyle = goldGrad;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - r);
+          ctx.quadraticCurveTo(cx, cy, cx + r, cy);
+          ctx.quadraticCurveTo(cx, cy, cx, cy + r);
+          ctx.quadraticCurveTo(cx, cy, cx - r, cy);
+          ctx.quadraticCurveTo(cx, cy, cx, cy - r);
+          ctx.closePath();
+          ctx.fill();
+        }
+        drawSparkle(386, 126, 24);
+        drawSparkle(128, 152, 15);
+        drawSparkle(372, 336, 14);
+
+        // Cursive HQ monogram in metallic gold
+        ctx.fillStyle = goldGrad;
+        ctx.font = 'italic 700 144px "Great Vibes", "Brush Script MT", "Segoe Script", cursive';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('HQ', size / 2, 228);
+        ctx.fillText('HQ', size / 2, 240);
 
-        // Subtitle in soft khaki
-        ctx.fillStyle = '#E8DFCA';
-        ctx.font = '700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-        ctx.fillText('MONEY HQ', size / 2, 386);
+        // Cursive subtitle in metallic gold
+        ctx.fillStyle = goldGrad;
+        ctx.font = 'italic 700 54px "Great Vibes", "Brush Script MT", "Segoe Script", cursive';
+        ctx.fillText('Money HQ', size / 2, 412);
 
         const pngUrl = canvas.toDataURL('image/png');
         const appleLink = document.getElementById('apple-touch-icon');
@@ -79,8 +126,8 @@
           short_name: 'Money HQ',
           start_url: '.',
           display: 'standalone',
-          background_color: '#FAF8F3',
-          theme_color: '#2C261E',
+          background_color: '#F5EFE2',
+          theme_color: '#E8DFCA',
           icons: [
             { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
           ]
@@ -96,35 +143,36 @@
 
   <style>
     /* ============================================================
-       DESIGN TOKENS — Gold, Khaki, Warm Ivory & Deep Espresso
+       DESIGN TOKENS — Minimalist Khaki, Light Brown & Metallic Gold
        ============================================================ */
     :root {
-      --bg-ivory: #FAF8F3;
-      --bg-outer: #EFEAE0;
-      --surface-white: #FFFFFF;
-      --espresso: #2C261E;
-      --espresso-soft: #3D352A;
-      --espresso-muted: #5C5244;
-      --gold: #C5A059;
-      --gold-bright: #D4AF37;
-      --gold-dark: #A6833E;
-      --gold-tint: #F6EFE0;
-      --khaki-border: #E5DEC9;
-      --khaki-mid: #C3B091;
-      --khaki-soft: #E8DFCA;
-      --khaki-pale: #F2ECE1;
-      --text-main: #2C261E;
-      --text-muted: #6E6455;
-      --sage: #2E6F40;
-      --sage-bg: #EAF3EC;
-      --terracotta: #A63A3A;
-      --terracotta-bg: #F9EBEB;
-      --shadow-sm: 0 2px 8px rgba(44, 38, 30, 0.06);
-      --shadow-md: 0 6px 20px rgba(44, 38, 30, 0.12);
+      --bg-ivory: #F7F3EA;
+      --bg-outer: #EAE2D3;
+      --surface-white: #FCF9F3;
+      --espresso: #5C4B3B;
+      --espresso-soft: #75614E;
+      --espresso-muted: #8C7762;
+      --gold: linear-gradient(135deg, #F3DE9A 0%, #D4AF37 45%, #A67C24 100%);
+      --gold-flat: #C8A23B;
+      --gold-bright: #E5C45E;
+      --gold-dark: #9D7421;
+      --gold-tint: #F4EBD3;
+      --khaki-border: #DFD4BF;
+      --khaki-mid: #C4B299;
+      --khaki-soft: #E9DFC9;
+      --khaki-pale: #F2EBE0;
+      --text-main: #4A3C30;
+      --text-muted: #847361;
+      --sage: #4E7A5B;
+      --sage-bg: #E7F0EA;
+      --terracotta: #A65248;
+      --terracotta-bg: #F7EAE8;
+      --shadow-sm: 0 2px 10px rgba(108, 88, 66, 0.06);
+      --shadow-md: 0 8px 24px rgba(108, 88, 66, 0.11);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-sans: 'Great Vibes', 'Playfair Display', cursive, -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after {
@@ -142,6 +190,18 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Metallic Gold Cursive Text Helper */
+    .brand-text h1,
+    .hero-surplus,
+    .extra-card-amount,
+    .card-title,
+    .modal-header h3 {
+      background: linear-gradient(135deg, #E8CA68 0%, #C59B27 48%, #9A711C 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
     /* Centered Mobile-First App Shell */
     .app-shell {
       max-width: 480px;
@@ -150,19 +210,19 @@
       background-color: var(--bg-ivory);
       position: relative;
       padding-bottom: 92px;
-      box-shadow: 0 0 40px rgba(44, 38, 30, 0.1);
+      box-shadow: 0 0 40px rgba(108, 88, 66, 0.12);
     }
 
-    /* Sticky Espresso Header */
+    /* Sticky Minimalist Khaki / Light Brown Header */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: linear-gradient(160deg, var(--espresso) 0%, #3A3227 100%);
-      color: var(--bg-ivory);
+      background: linear-gradient(160deg, #EFE7D6 0%, #E3D6BE 100%);
+      color: var(--text-main);
       padding: 16px 16px 14px;
-      border-bottom: 2px solid var(--gold);
-      box-shadow: var(--shadow-md);
+      border-bottom: 1.5px solid var(--gold-flat);
+      box-shadow: var(--shadow-sm);
     }
 
     .header-top {
@@ -179,46 +239,53 @@
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-      color: var(--espresso);
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FFF2BE 0%, #D4AF37 50%, #9E741E 100%);
+      color: #FAF6EE;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      font-family: 'Great Vibes', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 20px;
+      border: 1px solid #B88E2D;
+      box-shadow: 0 2px 8px rgba(157, 116, 33, 0.25);
     }
 
     .brand-text h1 {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--bg-ivory);
-      line-height: 1.1;
+      font-size: 24px;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
     }
 
     .brand-text span {
-      font-size: 11px;
-      color: var(--khaki-mid);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--espresso-muted);
       font-weight: 500;
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
-      color: var(--espresso);
-      border: none;
+      background: linear-gradient(135deg, #F3DE9A 0%, #D4AF37 55%, #A67C24 100%);
+      color: #FAF6EE;
+      border: 1px solid #B88E2D;
       border-radius: 999px;
-      padding: 8px 13px;
-      font-size: 12px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      box-shadow: 0 2px 8px rgba(197, 160, 89, 0.35);
+      text-shadow: 0 1px 2px rgba(74, 60, 48, 0.35);
+      box-shadow: 0 2px 8px rgba(197, 160, 89, 0.28);
       transition: transform 0.12s ease;
     }
 
@@ -226,8 +293,8 @@
 
     .header-summary {
       margin-top: 12px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(195, 176, 145, 0.28);
+      background: rgba(252, 249, 243, 0.72);
+      border: 1px solid var(--khaki-border);
       border-radius: var(--radius-md);
       padding: 10px 12px;
       display: flex;
@@ -237,18 +304,19 @@
     }
 
     .header-summary-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--khaki-mid);
+      font-size: 13px;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
       font-weight: 700;
     }
 
     .header-summary-value {
-      font-size: 20px;
-      font-weight: 800;
-      color: #FFFFFF;
-      letter-spacing: -0.02em;
+      font-size: 23px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 0.01em;
     }
 
     .income-pills {
@@ -263,12 +331,14 @@
 
     .income-pill {
       flex-shrink: 0;
-      background: rgba(197, 160, 89, 0.18);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: #F6E6B4;
-      font-size: 11px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(184, 142, 45, 0.45);
+      color: var(--gold-dark);
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 14px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -277,9 +347,9 @@
     }
 
     .income-pill.primary {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(195, 176, 145, 0.35);
-      color: var(--khaki-soft);
+      background: rgba(252, 249, 243, 0.8);
+      border-color: var(--khaki-mid);
+      color: var(--text-main);
     }
 
     /* Main Content Area */
@@ -312,16 +382,18 @@
     }
 
     .card-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--espresso);
-      letter-spacing: -0.01em;
+      font-size: 19px;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.01em;
     }
 
     .badge {
-      font-size: 11px;
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 13px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -329,15 +401,15 @@
     }
 
     .badge-khaki { background: var(--khaki-pale); color: var(--espresso); border: 1px solid var(--khaki-border); }
-    .badge-gold { background: var(--gold-tint); color: var(--gold-dark); border: 1px solid rgba(197, 160, 89, 0.45); }
+    .badge-gold { background: var(--gold-tint); color: var(--gold-dark); border: 1px solid rgba(197, 160, 89, 0.55); }
     .badge-sage { background: var(--sage-bg); color: var(--sage); }
     .badge-alert { background: var(--terracotta-bg); color: var(--terracotta); }
 
-    /* TAB 1: Hero Espresso Card */
+    /* TAB 1: Hero Khaki/Light Brown Card */
     .hero-card {
-      background: linear-gradient(145deg, var(--espresso) 0%, #3F3629 100%);
-      color: var(--bg-ivory);
-      border: 1px solid var(--gold);
+      background: linear-gradient(145deg, #EDE3CE 0%, #D9C9AD 100%);
+      color: var(--text-main);
+      border: 1.5px solid var(--gold-flat);
       border-radius: 22px;
       padding: 18px;
       box-shadow: var(--shadow-md);
@@ -345,33 +417,43 @@
     }
 
     .hero-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--khaki-mid);
+      font-size: 14px;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      color: var(--espresso-muted);
       font-weight: 700;
     }
 
     .hero-surplus {
-      font-size: 34px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-size: 38px;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.01em;
       margin: 4px 0 14px;
-      color: #FFFFFF;
     }
-    .hero-surplus.positive { color: #9EE0B0; }
-    .hero-surplus.negative { color: #F5A3A3; }
+    .hero-surplus.positive {
+      background: linear-gradient(135deg, #4E7A5B 0%, #B88E2D 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-surplus.negative {
+      background: linear-gradient(135deg, #A65248 0%, #9D7421 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
 
     .hero-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       padding-top: 12px;
-      border-top: 1px solid rgba(195, 176, 145, 0.22);
+      border-top: 1px solid rgba(157, 116, 33, 0.28);
     }
 
-    .hero-stat-label { font-size: 10px; color: var(--khaki-mid); text-transform: uppercase; font-weight: 600; }
-    .hero-stat-val { font-size: 15px; font-weight: 800; color: #FFFFFF; margin-top: 2px; }
+    .hero-stat-label { font-size: 12px; font-style: italic; color: var(--espresso-muted); font-weight: 600; }
+    .hero-stat-val { font-size: 18px; font-style: italic; font-weight: 700; color: var(--text-main); margin-top: 2px; }
 
     /* Paycheck Split Rows */
     .split-row {
@@ -385,12 +467,12 @@
       margin-bottom: 8px;
     }
     .split-row:last-child { margin-bottom: 0; }
-    .split-row.highlight { background: var(--gold-tint); border-color: var(--gold); }
-    .split-info strong { display: block; font-size: 13px; color: var(--espresso); font-weight: 700; }
-    .split-info span { font-size: 11px; color: var(--text-muted); }
+    .split-row.highlight { background: var(--gold-tint); border-color: var(--gold-flat); }
+    .split-info strong { display: block; font-size: 16px; font-style: italic; color: var(--text-main); font-weight: 700; }
+    .split-info span { font-size: 13px; font-style: italic; color: var(--text-muted); }
     .split-amount { text-align: right; }
-    .split-amount strong { display: block; font-size: 16px; font-weight: 800; color: var(--espresso); }
-    .split-amount span { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+    .split-amount strong { display: block; font-size: 19px; font-style: italic; font-weight: 700; color: var(--gold-dark); }
+    .split-amount span { font-size: 12px; font-style: italic; color: var(--text-muted); font-weight: 600; }
 
     /* Stacked Visual Bar Chart */
     .stacked-bar {
@@ -404,7 +486,7 @@
     }
     .bar-seg { height: 100%; transition: width 0.25s ease; }
     .seg-bills { background-color: var(--espresso); }
-    .seg-food { background-color: var(--gold); }
+    .seg-food { background-color: var(--gold-flat); }
     .seg-save { background-color: var(--sage); }
     .seg-flex { background-color: var(--khaki-mid); }
 
@@ -412,7 +494,8 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px 12px;
-      font-size: 11px;
+      font-size: 14px;
+      font-style: italic;
       color: var(--text-muted);
       margin-bottom: 12px;
     }
@@ -425,46 +508,48 @@
       justify-content: space-between;
       padding: 8px 0;
       border-bottom: 1px dashed var(--khaki-border);
-      font-size: 13px;
+      font-size: 15px;
+      font-style: italic;
     }
     .category-row:last-child { border-bottom: none; padding-bottom: 0; }
 
     /* Extra Paycheck Callout Card */
     .extra-card {
-      background: linear-gradient(135deg, #F5EEDB 0%, #E8DFCA 100%);
-      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, #F6EED9 0%, #EAE0C8 100%);
+      border: 1.5px solid var(--gold-flat);
       border-radius: var(--radius-lg);
       padding: 16px;
       margin-bottom: 14px;
     }
-    .extra-card-amount { font-size: 24px; font-weight: 800; color: var(--espresso); margin: 4px 0 6px; }
-    .extra-card p { font-size: 12px; color: var(--espresso-muted); }
+    .extra-card-amount { font-size: 27px; font-style: italic; font-weight: 700; margin: 4px 0 6px; }
+    .extra-card p { font-size: 14px; font-style: italic; color: var(--espresso-muted); }
 
-    /* TAB 2: Sliders */
+    /* TAB 2: Expenses (Sliders) */
     .sticky-surplus-bar {
       position: sticky;
       top: 134px;
       z-index: 20;
-      background-color: var(--espresso);
-      color: var(--bg-ivory);
-      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #EDE3CE 0%, #D9C9AD 100%);
+      color: var(--text-main);
+      border: 1.5px solid var(--gold-flat);
       border-radius: 999px;
-      padding: 9px 14px;
+      padding: 9px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
-      box-shadow: var(--shadow-md);
-      font-size: 12px;
+      box-shadow: var(--shadow-sm);
+      font-size: 15px;
+      font-style: italic;
       font-weight: 700;
     }
 
     .slider-group-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 13px;
+      font-style: italic;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
-      font-weight: 800;
+      font-weight: 700;
       margin: 6px 0 8px 4px;
     }
 
@@ -480,9 +565,10 @@
     }
 
     .slider-name {
-      font-size: 13px;
+      font-size: 16px;
+      font-style: italic;
       font-weight: 700;
-      color: var(--espresso);
+      color: var(--text-main);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -490,11 +576,12 @@
 
     .slider-value-badge {
       background: var(--gold-tint);
-      border: 1px solid var(--gold);
-      color: var(--espresso);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 3px 9px;
+      border: 1px solid var(--gold-flat);
+      color: var(--gold-dark);
+      font-size: 14px;
+      font-style: italic;
+      font-weight: 700;
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
@@ -510,7 +597,7 @@
       cursor: pointer;
     }
 
-    /* Custom Gold Range Sliders */
+    /* Custom Metallic Gold Range Sliders */
     input[type="range"].gold-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -528,9 +615,9 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-dark) 100%);
-      border: 2.5px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(44, 38, 30, 0.3);
+      background: linear-gradient(135deg, #F3DE9A 0%, #D4AF37 55%, #9E741E 100%);
+      border: 2.5px solid #FCF9F3;
+      box-shadow: 0 2px 6px rgba(108, 88, 66, 0.3);
       cursor: pointer;
     }
 
@@ -538,19 +625,21 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-dark) 100%);
-      border: 2.5px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(44, 38, 30, 0.3);
+      background: linear-gradient(135deg, #F3DE9A 0%, #D4AF37 55%, #9E741E 100%);
+      border: 2.5px solid #FCF9F3;
+      box-shadow: 0 2px 6px rgba(108, 88, 66, 0.3);
       cursor: pointer;
     }
 
     .btn-secondary {
       background: var(--khaki-pale);
-      color: var(--espresso);
+      color: var(--text-main);
       border: 1px solid var(--khaki-mid);
       border-radius: var(--radius-sm);
       padding: 10px 14px;
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       width: 100%;
@@ -571,8 +660,8 @@
     }
 
     .goal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
-    .goal-name { font-size: 15px; font-weight: 800; color: var(--espresso); }
-    .goal-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .goal-name { font-size: 19px; font-style: italic; font-weight: 700; color: var(--text-main); }
+    .goal-meta { font-size: 13px; font-style: italic; color: var(--text-muted); margin-top: 2px; }
 
     .progress-track {
       width: 100%;
@@ -585,7 +674,7 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
+      background: linear-gradient(90deg, #B88E2D 0%, #E5C45E 100%);
       border-radius: 999px;
       transition: width 0.3s ease;
     }
@@ -593,9 +682,10 @@
     .goal-stats {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 14px;
+      font-style: italic;
       font-weight: 700;
-      color: var(--espresso);
+      color: var(--text-main);
       margin-bottom: 10px;
     }
 
@@ -604,14 +694,20 @@
     .btn-chip {
       background: var(--khaki-pale);
       border: 1px solid var(--khaki-border);
-      color: var(--espresso);
-      font-size: 11px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 13px;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .btn-chip.accent { background: var(--espresso); color: #F6E6B4; border-color: var(--espresso); }
+    .btn-chip.accent {
+      background: linear-gradient(135deg, #F3DE9A 0%, #C59B27 100%);
+      color: #FAF6EE;
+      border-color: #B88E2D;
+    }
 
     /* TAB 4: AI Chat */
     .chat-container { display: flex; flex-direction: column; height: calc(100vh - 245px); min-height: 420px; }
@@ -623,8 +719,10 @@
       border: 1.5px solid var(--khaki-border);
       border-radius: 12px;
       padding: 8px 11px;
-      font-size: 12px;
-      color: var(--espresso);
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-main);
       outline: none;
     }
 
@@ -634,11 +732,13 @@
     .prompt-chip {
       flex-shrink: 0;
       background: var(--gold-tint);
-      border: 1px solid var(--gold);
-      color: var(--espresso);
-      font-size: 11px;
+      border: 1px solid var(--gold-flat);
+      color: var(--gold-dark);
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 14px;
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -653,29 +753,30 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: inset 0 2px 6px rgba(44, 38, 30, 0.04);
+      box-shadow: inset 0 2px 6px rgba(108, 88, 66, 0.04);
     }
 
     .bubble {
       max-width: 86%;
-      padding: 10px 13px;
+      padding: 10px 14px;
       border-radius: 16px;
-      font-size: 13px;
-      line-height: 1.45;
+      font-size: 16px;
+      font-style: italic;
+      line-height: 1.4;
       white-space: pre-wrap;
       word-wrap: break-word;
     }
     .bubble.user {
       align-self: flex-end;
-      background: linear-gradient(135deg, var(--espresso) 0%, #3E3529 100%);
-      color: #F9F2DE;
-      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #E3D6BE 0%, #C8A23B 100%);
+      color: #FAF6EE;
+      border: 1px solid #B88E2D;
       border-bottom-right-radius: 4px;
     }
     .bubble.ai {
       align-self: flex-start;
       background: var(--khaki-pale);
-      color: var(--espresso);
+      color: var(--text-main);
       border: 1px solid var(--khaki-border);
       border-bottom-left-radius: 4px;
     }
@@ -684,22 +785,24 @@
       align-self: flex-start;
       max-width: 92%;
       background: linear-gradient(145deg, #FAF5E8 0%, #F2E8D0 100%);
-      border: 1.5px solid var(--gold);
+      border: 1.5px solid var(--gold-flat);
       border-radius: 16px;
       padding: 11px 13px;
       box-shadow: var(--shadow-sm);
     }
     .ai-action-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .ai-action-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-dark); }
-    .ai-action-list { list-style: none; font-size: 12px; color: var(--espresso); font-weight: 600; margin-bottom: 8px; }
+    .ai-action-title { font-size: 13px; font-style: italic; font-weight: 700; color: var(--gold-dark); }
+    .ai-action-list { list-style: none; font-size: 14px; font-style: italic; color: var(--text-main); font-weight: 600; margin-bottom: 8px; }
     .ai-action-list li { padding: 2px 0; }
     .ai-undo-btn {
-      background: var(--espresso);
-      color: #F6E6B4;
-      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #D4AF37 0%, #9E741E 100%);
+      color: #FAF6EE;
+      border: 1px solid #B88E2D;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
+      padding: 4px 11px;
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -711,19 +814,23 @@
       border: 1.5px solid var(--khaki-mid);
       border-radius: 14px;
       padding: 12px 14px;
-      font-size: 13px;
-      color: var(--espresso);
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--text-main);
       outline: none;
     }
-    .chat-input:focus { border-color: var(--gold); }
+    .chat-input:focus { border-color: var(--gold-flat); }
     .chat-send {
-      background: var(--espresso);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #F3DE9A 0%, #C59B27 100%);
+      color: #FAF6EE;
+      border: 1px solid #B88E2D;
       border-radius: 14px;
       padding: 0 18px;
-      font-size: 13px;
-      font-weight: 800;
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -735,14 +842,14 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(250, 248, 243, 0.96);
+      background: rgba(245, 239, 226, 0.96);
       backdrop-filter: blur(10px);
-      border-top: 1.5px solid var(--khaki-border);
+      border-top: 1.5px solid var(--gold-flat);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 8px 6px calc(10px + env(safe-area-inset-bottom, 0px));
       z-index: 40;
-      box-shadow: 0 -4px 18px rgba(44, 38, 30, 0.08);
+      box-shadow: 0 -4px 18px rgba(108, 88, 66, 0.08);
     }
 
     .nav-btn {
@@ -752,7 +859,9 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 11px;
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
@@ -768,7 +877,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(44, 38, 30, 0.62);
+      background: rgba(92, 75, 59, 0.55);
       z-index: 60;
       align-items: center;
       justify-content: center;
@@ -778,7 +887,7 @@
 
     .modal-box {
       background: var(--surface-white);
-      border: 1.5px solid var(--khaki-border);
+      border: 1.5px solid var(--gold-flat);
       border-radius: 22px;
       width: 100%;
       max-width: 380px;
@@ -787,7 +896,7 @@
     }
 
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-header h3 { font-size: 16px; font-weight: 800; color: var(--espresso); }
+    .modal-header h3 { font-size: 21px; font-style: italic; font-weight: 700; }
     .modal-close {
       background: var(--khaki-pale);
       border: none;
@@ -795,17 +904,16 @@
       height: 28px;
       border-radius: 50%;
       font-weight: 700;
-      color: var(--espresso);
+      color: var(--text-main);
       cursor: pointer;
     }
 
     .form-field { margin-bottom: 12px; }
     .form-field label {
       display: block;
-      font-size: 11px;
+      font-size: 13px;
+      font-style: italic;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--text-muted);
       margin-bottom: 5px;
     }
@@ -814,12 +922,14 @@
       padding: 10px 12px;
       border: 1.5px solid var(--khaki-border);
       border-radius: var(--radius-sm);
-      font-size: 14px;
-      color: var(--espresso);
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--text-main);
       background: var(--bg-ivory);
       outline: none;
     }
-    .form-field input:focus, .form-field select:focus { border-color: var(--gold); background: #FFFFFF; }
+    .form-field input:focus, .form-field select:focus { border-color: var(--gold-flat); background: #FFFFFF; }
 
     .checkbox-row {
       display: flex;
@@ -829,16 +939,17 @@
       border: 1px solid var(--khaki-border);
       padding: 10px;
       border-radius: var(--radius-sm);
-      font-size: 12px;
+      font-size: 14px;
+      font-style: italic;
       font-weight: 600;
-      color: var(--espresso);
+      color: var(--text-main);
       margin-bottom: 12px;
     }
 
     .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
-    .btn-modal { flex: 1; padding: 11px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 800; border: none; cursor: pointer; }
-    .btn-cancel { background: var(--khaki-pale); color: var(--espresso); }
-    .btn-save { background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark)); color: var(--espresso); }
+    .btn-modal { flex: 1; padding: 11px; border-radius: var(--radius-sm); font-family: var(--font-sans); font-style: italic; font-size: 16px; font-weight: 700; border: none; cursor: pointer; }
+    .btn-cancel { background: var(--khaki-pale); color: var(--text-main); }
+    .btn-save { background: linear-gradient(135deg, #F3DE9A, #B88E2D); color: #FAF6EE; }
     .btn-danger { background: var(--terracotta-bg); color: var(--terracotta); flex: 0.6; }
 
     /* Toast */
@@ -847,12 +958,14 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
-      background: var(--espresso);
-      color: #F6E6B4;
-      border: 1px solid var(--gold);
-      padding: 9px 16px;
+      background: linear-gradient(135deg, #D4AF37 0%, #9E741E 100%);
+      color: #FAF6EE;
+      border: 1px solid #F3DE9A;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 12px;
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 15px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
@@ -864,7 +977,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Sticky Espresso Header -->
+    <!-- Sticky Minimalist Khaki / Light Brown Header -->
     <header class="app-header">
       <div class="header-top">
         <div class="brand">
@@ -918,7 +1031,7 @@
           <div class="split-row highlight">
             <div class="split-info">
               <strong>Bill Account Transfer</strong>
-              <span>Rent, facility fee, utilities &amp; phone</span>
+              <span>Rent, facility fee, utilities & phone</span>
             </div>
             <div class="split-amount">
               <strong id="splitBillAmt">$970.00</strong>
@@ -960,7 +1073,7 @@
           </div>
           <div class="legend-grid">
             <div class="legend-item"><span class="dot" style="background: var(--espresso);"></span>Fixed Bills</div>
-            <div class="legend-item"><span class="dot" style="background: var(--gold);"></span>Groceries</div>
+            <div class="legend-item"><span class="dot" style="background: var(--gold-flat);"></span>Groceries</div>
             <div class="legend-item"><span class="dot" style="background: var(--sage);"></span>Savings</div>
             <div class="legend-item"><span class="dot" style="background: var(--khaki-mid);"></span>Flex Cash</div>
           </div>
@@ -974,16 +1087,16 @@
         </div>
       </section>
 
-      <!-- TAB 2: SLIDERS -->
+      <!-- TAB 2: EXPENSES -->
       <section id="tab-sliders" class="tab-panel">
         <div class="sticky-surplus-bar">
           <span>Live Monthly Surplus</span>
-          <span id="sliderSurplusPill" style="color: #9EE0B0;">+$1,070</span>
+          <span id="sliderSurplusPill" style="color: var(--sage);">+$1,070</span>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Core Bills &amp; Utilities</h2>
+            <h2 class="card-title">Expenses · Core Bills & Utilities</h2>
             <span class="badge badge-khaki" id="coreBillsTotalBadge">$1,940/mo</span>
           </div>
           <div id="coreSlidersList"></div>
@@ -991,7 +1104,7 @@
 
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Groceries &amp; Base Savings</h2>
+            <h2 class="card-title">Groceries & Base Savings</h2>
             <span class="badge badge-gold" id="baseSavingsBadge">$20/check</span>
           </div>
           <div id="livingSlidersList"></div>
@@ -1008,1128 +1121,3 @@
 
       <!-- TAB 3: GOALS -->
       <section id="tab-goals" class="tab-panel">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Savings Goals</h2>
-              <span style="font-size: 11px; color: var(--text-muted);">Auto-estimated from your paychecks</span>
-            </div>
-            <button class="btn-gold" id="openAddGoalBtn" type="button">+ New Goal</button>
-          </div>
-          <div id="goalsSummaryStrip" style="font-size: 12px; color: var(--text-muted);"></div>
-        </div>
-        <div id="goalsList"></div>
-      </section>
-
-      <!-- TAB 4: AI CHAT -->
-      <section id="tab-ai" class="tab-panel">
-        <div class="card chat-container">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title" style="font-size: 16px;">Money HQ AI</h2>
-              <span style="font-size: 11px; color: var(--text-muted);">Budget advisor · live budget sync</span>
-            </div>
-            <button class="btn-chip" id="clearChatBtn" type="button">Clear</button>
-          </div>
-
-          <div class="key-row">
-            <input type="password" class="key-input" id="geminiKeyInput" placeholder="Gemini API key (stored locally)" />
-            <button class="btn-chip" id="saveKeyBtn" type="button">Save Key</button>
-          </div>
-
-          <div class="chip-row">
-            <button class="prompt-chip" type="button" data-prompt="Can I afford a $150/mo bill with my current surplus?">Can I afford a $150/mo bill?</button>
-            <button class="prompt-chip" type="button" data-prompt="Add a second job paying $400 biweekly and a $600 emergency fund goal.">Add 2nd job &amp; goal</button>
-            <button class="prompt-chip" type="button" data-prompt="Deposit $50 into my Furniture goal and set groceries to $380.">Deposit $50 &amp; tweak groceries</button>
-          </div>
-
-          <div class="chat-messages" id="chatMessages"></div>
-
-          <form class="chat-form" id="chatForm">
-            <input type="text" class="chat-input" id="chatInput" placeholder="Ask about your bills, 2nd job, or goals..." />
-            <button type="submit" class="chat-send">Send</button>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <!-- Fixed Bottom Navigation Bar -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="overview" type="button">
-        <span class="nav-icon">◎</span>
-        <span>Overview</span>
-      </button>
-      <button class="nav-btn" data-tab="sliders" type="button">
-        <span class="nav-icon">⇄</span>
-        <span>Sliders</span>
-      </button>
-      <button class="nav-btn" data-tab="goals" type="button">
-        <span class="nav-icon">★</span>
-        <span>Goals</span>
-      </button>
-      <button class="nav-btn" data-tab="ai" type="button">
-        <span class="nav-icon">✦</span>
-        <span>AI Chat</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- Income Modal -->
-  <div class="modal-backdrop" id="incomeModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="incomeModalTitle">Add Income Source</h3>
-        <button class="modal-close" data-close="incomeModal" type="button">✕</button>
-      </div>
-      <input type="hidden" id="incomeId" />
-      <div class="form-field">
-        <label>Source Name</label>
-        <input type="text" id="incomeName" placeholder="e.g., Primary Job, Second Job" />
-      </div>
-      <div class="form-field">
-        <label>Take-Home Amount ($)</label>
-        <input type="number" id="incomeAmount" min="0" step="10" placeholder="1700" />
-      </div>
-      <div class="form-field">
-        <label>Pay Frequency</label>
-        <select id="incomeFrequency">
-          <option value="weekly">Weekly (4 checks/mo base)</option>
-          <option value="biweekly" selected>Biweekly (2 checks/mo base)</option>
-          <option value="semimonthly">Semi-Monthly (2 checks/mo)</option>
-          <option value="monthly">Monthly (1 check/mo)</option>
-        </select>
-      </div>
-      <div class="modal-actions">
-        <button class="btn-modal btn-danger" id="deleteIncomeBtn" style="display:none;" type="button">Delete</button>
-        <button class="btn-modal btn-cancel" data-close="incomeModal" type="button">Cancel</button>
-        <button class="btn-modal btn-save" id="saveIncomeBtn" type="button">Save</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Custom Expense Modal -->
-  <div class="modal-backdrop" id="expenseModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Add Custom Expense</h3>
-        <button class="modal-close" data-close="expenseModal" type="button">✕</button>
-      </div>
-      <div class="form-field">
-        <label>Expense Name</label>
-        <input type="text" id="expenseName" placeholder="e.g., Gym, Streaming, Car Note" />
-      </div>
-      <div class="form-field">
-        <label>Monthly Amount ($)</label>
-        <input type="number" id="expenseAmount" min="0" step="5" placeholder="75" />
-      </div>
-      <div class="form-field">
-        <label>Category</label>
-        <select id="expenseCategory">
-          <option value="fixed">Fixed Bill</option>
-          <option value="variable">Variable / Lifestyle</option>
-        </select>
-      </div>
-      <div class="modal-actions">
-        <button class="btn-modal btn-cancel" data-close="expenseModal" type="button">Cancel</button>
-        <button class="btn-modal btn-save" id="saveExpenseBtn" type="button">Add</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Goal Modal -->
-  <div class="modal-backdrop" id="goalModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="goalModalTitle">New Savings Goal</h3>
-        <button class="modal-close" data-close="goalModal" type="button">✕</button>
-      </div>
-      <input type="hidden" id="goalId" />
-      <div class="form-field">
-        <label>Goal Name</label>
-        <input type="text" id="goalName" placeholder="e.g., Furniture, Travel, Emergency Fund" />
-      </div>
-      <div class="form-field">
-        <label>Target Amount ($)</label>
-        <input type="number" id="goalTarget" min="1" step="25" placeholder="1200" />
-      </div>
-      <div class="form-field">
-        <label>Already Saved ($)</label>
-        <input type="number" id="goalSaved" min="0" step="10" placeholder="0" />
-      </div>
-      <div class="form-field">
-        <label>Contribution Per Check ($)</label>
-        <input type="number" id="goalPerCheck" min="0" step="5" placeholder="50" />
-      </div>
-      <div class="checkbox-row">
-        <input type="checkbox" id="goalAutoSurplus" />
-        <label for="goalAutoSurplus" style="margin:0; text-transform:none; letter-spacing:0; font-size:12px;">
-          Auto-fund from positive monthly surplus
-        </label>
-      </div>
-      <div class="modal-actions">
-        <button class="btn-modal btn-danger" id="deleteGoalBtn" style="display:none;" type="button">Delete</button>
-        <button class="btn-modal btn-cancel" data-close="goalModal" type="button">Cancel</button>
-        <button class="btn-modal btn-save" id="saveGoalBtn" type="button">Save</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Deposit Modal -->
-  <div class="modal-backdrop" id="depositModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="depositModalTitle">Deposit to Goal</h3>
-        <button class="modal-close" data-close="depositModal" type="button">✕</button>
-      </div>
-      <input type="hidden" id="depositGoalId" />
-      <div class="form-field">
-        <label>Deposit Amount ($)</label>
-        <input type="number" id="depositAmount" min="1" step="5" placeholder="50" />
-      </div>
-      <div class="modal-actions">
-        <button class="btn-modal btn-cancel" data-close="depositModal" type="button">Cancel</button>
-        <button class="btn-modal btn-save" id="confirmDepositBtn" type="button">Deposit</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const STATE_KEY = 'money_hq_gold_espresso_v1';
-    const KEY_STORAGE = 'money_hq_gemini_key_v1';
-
-    const FREQ_MULTIPLIER = {
-      weekly: 4.333,
-      biweekly: 2.167,
-      semimonthly: 2,
-      monthly: 1
-    };
-
-    const FREQ_CHECKS_PER_MONTH = {
-      weekly: 4.333,
-      biweekly: 2.167,
-      semimonthly: 2,
-      monthly: 1
-    };
-
-    const CORE_BILL_DEFS = [
-      { key: 'rent', label: 'Rent', max: 3000, step: 10 },
-      { key: 'facilityFee', label: 'Facility Fee', max: 200, step: 5 },
-      { key: 'power', label: 'Power', max: 500, step: 5 },
-      { key: 'water', label: 'Water', max: 200, step: 2 },
-      { key: 'sewer', label: 'Sewer', max: 200, step: 2 },
-      { key: 'trash', label: 'Trash', max: 200, step: 2 },
-      { key: 'internet', label: 'Internet', max: 250, step: 5 },
-      { key: 'phone', label: 'Phone', max: 250, step: 5 }
-    ];
-
-    function defaultState() {
-      return {
-        incomes: [
-          { id: 'inc_primary', name: 'Primary Job', amount: 1700, frequency: 'biweekly' }
-        ],
-        bills: {
-          rent: 1640,
-          facilityFee: 10,
-          power: 120,
-          water: 26,
-          sewer: 29,
-          trash: 22,
-          internet: 63,
-          phone: 30
-        },
-        groceries: 350,
-        savingsPerCheck: 20,
-        customExpenses: [],
-        goals: [
-          {
-            id: 'goal_furniture',
-            name: 'Furniture Goal',
-            target: 1200,
-            saved: 0,
-            perCheck: 50,
-            autoSurplus: false
-          }
-        ],
-        chat: [
-          {
-            role: 'ai',
-            text: 'Welcome to Money HQ. Ask me to add a second job, edit your primary income, set a savings goal, deposit funds, or adjust bills.'
-          }
-        ],
-        undoStack: []
-      };
-    }
-
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STATE_KEY);
-        if (!raw) return defaultState();
-        const p = JSON.parse(raw);
-        const d = defaultState();
-        return {
-          incomes: Array.isArray(p.incomes) ? p.incomes : d.incomes,
-          bills: Object.assign({}, d.bills, p.bills || {}),
-          groceries: Number(p.groceries) >= 0 ? Number(p.groceries) : d.groceries,
-          savingsPerCheck: Number(p.savingsPerCheck) >= 0 ? Number(p.savingsPerCheck) : d.savingsPerCheck,
-          customExpenses: Array.isArray(p.customExpenses) ? p.customExpenses : [],
-          goals: Array.isArray(p.goals) ? p.goals : d.goals,
-          chat: Array.isArray(p.chat) && p.chat.length ? p.chat : d.chat,
-          undoStack: Array.isArray(p.undoStack) ? p.undoStack : []
-        };
-      } catch (err) {
-        return defaultState();
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STATE_KEY, JSON.stringify(state));
-      } catch (err) {
-        // Ignore storage quota errors
-      }
-    }
-
-    function pushUndo(label) {
-      const snapshot = JSON.stringify({
-        incomes: state.incomes,
-        bills: state.bills,
-        groceries: state.groceries,
-        savingsPerCheck: state.savingsPerCheck,
-        customExpenses: state.customExpenses,
-        goals: state.goals
-      });
-      const id = 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-      state.undoStack.push({ id, label, snapshot });
-      if (state.undoStack.length > 20) state.undoStack.shift();
-      return id;
-    }
-
-    function undoSnapshot(id) {
-      const idx = state.undoStack.findIndex((u) => u.id === id);
-      if (idx === -1) {
-        showToast('Nothing to undo');
-        return;
-      }
-      const entry = state.undoStack[idx];
-      try {
-        const snap = JSON.parse(entry.snapshot);
-        state.incomes = snap.incomes || [];
-        state.bills = snap.bills || defaultState().bills;
-        state.groceries = Number(snap.groceries) || 0;
-        state.savingsPerCheck = Number(snap.savingsPerCheck) || 0;
-        state.customExpenses = snap.customExpenses || [];
-        state.goals = snap.goals || [];
-        state.undoStack.splice(idx, 1);
-        saveState();
-        renderAll();
-        showToast('Undid: ' + entry.label);
-      } catch (err) {
-        showToast('Undo failed');
-      }
-    }
-
-    function fmt(n, signed = false) {
-      const val = Number(n) || 0;
-      const abs = Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-      if (signed) return (val >= 0 ? '+' : '-') + '$' + abs;
-      return (val < 0 ? '-' : '') + '$' + abs;
-    }
-
-    function fmt2(n) {
-      const val = Number(n) || 0;
-      return (val < 0 ? '-' : '') + '$' + Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function escapeHtml(s) {
-      return String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function computeMetrics() {
-      const monthlyIncome = state.incomes.reduce((sum, inc) => {
-        return sum + (Number(inc.amount) || 0) * (FREQ_MULTIPLIER[inc.frequency] || 1);
-      }, 0);
-
-      const coreBills = CORE_BILL_DEFS.reduce((sum, d) => sum + (Number(state.bills[d.key]) || 0), 0);
-      const customFixed = state.customExpenses
-        .filter((e) => e.category === 'fixed')
-        .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-      const customVar = state.customExpenses
-        .filter((e) => e.category !== 'fixed')
-        .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-
-      const groceries = Number(state.groceries) || 0;
-      const totalBills = coreBills + customFixed;
-      const totalExpenses = totalBills + groceries + customVar;
-
-      const primary = state.incomes[0];
-      const checksPerMonth = primary ? (FREQ_CHECKS_PER_MONTH[primary.frequency] || 2) : 2;
-      const baseSavingsMonthly = (Number(state.savingsPerCheck) || 0) * checksPerMonth;
-      const goalsPerCheck = state.goals.reduce((sum, g) => sum + (Number(g.perCheck) || 0), 0);
-      const goalsMonthly = goalsPerCheck * checksPerMonth;
-      const totalSavingsMonthly = baseSavingsMonthly + goalsMonthly;
-      const surplus = monthlyIncome - totalExpenses - totalSavingsMonthly;
-
-      const savingsRate = monthlyIncome > 0 ? (totalSavingsMonthly / monthlyIncome) * 100 : 0;
-
-      return {
-        monthlyIncome,
-        coreBills,
-        customFixed,
-        customVar,
-        groceries,
-        totalBills,
-        totalExpenses,
-        checksPerMonth,
-        baseSavingsMonthly,
-        goalsPerCheck,
-        goalsMonthly,
-        totalSavingsMonthly,
-        surplus,
-        savingsRate
-      };
-    }
-
-    function renderAll() {
-      renderHeader();
-      renderOverview();
-      renderSliders();
-      renderGoals();
-      renderChat();
-    }
-
-    function renderHeader() {
-      const m = computeMetrics();
-      document.getElementById('headerMonthlyIncome').textContent = fmt(m.monthlyIncome);
-      const primary = state.incomes[0];
-      document.getElementById('headerScheduleBadge').textContent = primary
-        ? primary.frequency.charAt(0).toUpperCase() + primary.frequency.slice(1)
-        : 'No Income';
-
-      const pills = document.getElementById('incomePills');
-      if (!state.incomes.length) {
-        pills.innerHTML = '<button class="income-pill primary" type="button" onclick="openIncomeModal()">No income set — tap + Add Income</button>';
-        return;
-      }
-      pills.innerHTML = state.incomes
-        .map((inc, idx) => {
-          const tag = idx === 0 ? 'Primary · ' : '';
-          return `<button class="income-pill ${idx === 0 ? 'primary' : ''}" type="button" onclick="openIncomeModal('${inc.id}')">${tag}${escapeHtml(inc.name)}: ${fmt(inc.amount)}/${inc.frequency}</button>`;
-        })
-        .join('');
-    }
-
-    function renderOverview() {
-      const m = computeMetrics();
-      const surplusEl = document.getElementById('heroSurplus');
-      surplusEl.textContent = fmt(m.surplus, true);
-      surplusEl.className = 'hero-surplus ' + (m.surplus >= 0 ? 'positive' : 'negative');
-
-      document.getElementById('heroIncome').textContent = fmt(m.monthlyIncome);
-      document.getElementById('heroExpenses').textContent = fmt(m.totalExpenses);
-      document.getElementById('heroSavingsRate').textContent = m.savingsRate.toFixed(1) + '%';
-
-      const primary = state.incomes[0];
-      document.getElementById('splitFreqLabel').textContent = primary ? `Per ${primary.frequency} Check` : 'No Income Set';
-
-      const billPerCheck = m.totalBills / m.checksPerMonth;
-      const savePerCheck = (Number(state.savingsPerCheck) || 0) + m.goalsPerCheck;
-      const spendPerCheck = (m.groceries + m.customVar + Math.max(m.surplus, 0)) / m.checksPerMonth;
-
-      document.getElementById('splitBillAmt').textContent = fmt2(billPerCheck);
-      document.getElementById('splitBillMo').textContent = fmt(m.totalBills) + '/mo';
-      document.getElementById('splitSaveDetail').textContent = `${fmt(state.savingsPerCheck)} base + ${fmt(m.goalsPerCheck)} goals`;
-      document.getElementById('splitSaveAmt').textContent = fmt2(savePerCheck);
-      document.getElementById('splitSaveMo').textContent = fmt(m.totalSavingsMonthly) + '/mo';
-      document.getElementById('splitGroceriesEst').textContent = Math.round(m.groceries / m.checksPerMonth);
-      document.getElementById('splitSpendAmt').textContent = fmt2(spendPerCheck);
-      document.getElementById('splitSpendMo').textContent = fmt(m.groceries + m.customVar + Math.max(m.surplus, 0)) + '/mo';
-
-      document.getElementById('breakdownTotalBadge').textContent = fmt(m.totalExpenses) + '/mo';
-
-      const denom = Math.max(m.monthlyIncome, 1);
-      const bPct = Math.max(0, Math.min(100, (m.totalBills / denom) * 100));
-      const fPct = Math.max(0, Math.min(100 - bPct, ((m.groceries + m.customVar) / denom) * 100));
-      const sPct = Math.max(0, Math.min(100 - bPct - fPct, (m.totalSavingsMonthly / denom) * 100));
-      const xPct = Math.max(0, Math.min(100 - bPct - fPct - sPct, (Math.max(m.surplus, 0) / denom) * 100));
-
-      document.getElementById('barBills').style.width = bPct + '%';
-      document.getElementById('barFood').style.width = fPct + '%';
-      document.getElementById('barSave').style.width = sPct + '%';
-      document.getElementById('barFlex').style.width = xPct + '%';
-
-      document.getElementById('categorySummaryList').innerHTML = `
-        <div class="category-row"><span>Fixed Bills (incl. custom)</span><strong>${fmt(m.totalBills)}/mo</strong></div>
-        <div class="category-row"><span>Groceries</span><strong>${fmt(m.groceries)}/mo</strong></div>
-        <div class="category-row"><span>Custom Variable</span><strong>${fmt(m.customVar)}/mo</strong></div>
-        <div class="category-row"><span>Savings + Goals</span><strong>${fmt(m.totalSavingsMonthly)}/mo</strong></div>
-      `;
-
-      const extraCard = document.getElementById('extraPaycheckCard');
-      const biweeklySum = state.incomes
-        .filter((i) => i.frequency === 'biweekly')
-        .reduce((s, i) => s + (Number(i.amount) || 0), 0);
-      if (biweeklySum > 0) {
-        extraCard.style.display = 'block';
-        document.getElementById('extraPaycheckTotal').textContent = fmt(biweeklySum * 2) + ' / year extra';
-      } else {
-        extraCard.style.display = 'none';
-      }
-    }
-
-    function renderSliders() {
-      const m = computeMetrics();
-      const pill = document.getElementById('sliderSurplusPill');
-      pill.textContent = fmt(m.surplus, true);
-      pill.style.color = m.surplus >= 0 ? '#9EE0B0' : '#F5A3A3';
-
-      document.getElementById('coreBillsTotalBadge').textContent = fmt(m.coreBills) + '/mo';
-      document.getElementById('baseSavingsBadge').textContent = fmt(state.savingsPerCheck) + '/check';
-
-      document.getElementById('coreSlidersList').innerHTML = CORE_BILL_DEFS.map((def) => {
-        const val = Number(state.bills[def.key]) || 0;
-        return `
-          <div class="slider-item">
-            <div class="slider-label-row">
-              <span class="slider-name">${def.label}</span>
-              <span class="slider-value-badge">${fmt(val)}</span>
-            </div>
-            <input type="range" class="gold-slider" min="0" max="${def.max}" step="${def.step}" value="${val}"
-              oninput="updateBill('${def.key}', this.value)" />
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('livingSlidersList').innerHTML = `
-        <div class="slider-item">
-          <div class="slider-label-row">
-            <span class="slider-name">Groceries</span>
-            <span class="slider-value-badge">${fmt(state.groceries)}/mo</span>
-          </div>
-          <input type="range" class="gold-slider" min="0" max="1200" step="10" value="${Number(state.groceries) || 0}"
-            oninput="updateGroceries(this.value)" />
-        </div>
-        <div class="slider-item">
-          <div class="slider-label-row">
-            <span class="slider-name">Base Savings Per Check</span>
-            <span class="slider-value-badge">${fmt(state.savingsPerCheck)}/check</span>
-          </div>
-          <input type="range" class="gold-slider" min="0" max="500" step="5" value="${Number(state.savingsPerCheck) || 0}"
-            oninput="updateSavingsCheck(this.value)" />
-        </div>
-      `;
-
-      const customList = document.getElementById('customSlidersList');
-      if (!state.customExpenses.length) {
-        customList.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">No custom expenses yet. Tap + Add Expense to include subscriptions, loans, or lifestyle items.</div>';
-        return;
-      }
-
-      customList.innerHTML = state.customExpenses.map((exp) => {
-        const maxVal = Math.max(500, Math.ceil((Number(exp.amount) || 0) * 2 / 50) * 50);
-        return `
-          <div class="slider-item">
-            <div class="slider-label-row">
-              <span class="slider-name">${escapeHtml(exp.name)} <span class="badge badge-khaki">${exp.category === 'fixed' ? 'Fixed' : 'Var'}</span></span>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span class="slider-value-badge">${fmt(exp.amount)}</span>
-                <button class="btn-icon-del" type="button" onclick="deleteCustomExpense('${exp.id}')">✕</button>
-              </div>
-            </div>
-            <input type="range" class="gold-slider" min="0" max="${maxVal}" step="5" value="${Number(exp.amount) || 0}"
-              oninput="updateCustomExpense('${exp.id}', this.value)" />
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderGoals() {
-      const m = computeMetrics();
-      const totalTarget = state.goals.reduce((s, g) => s + (Number(g.target) || 0), 0);
-      const totalSaved = state.goals.reduce((s, g) => s + (Number(g.saved) || 0), 0);
-      document.getElementById('goalsSummaryStrip').textContent =
-        `${state.goals.length} goal(s) · ${fmt(totalSaved)} saved of ${fmt(totalTarget)} · ${fmt(m.goalsPerCheck)}/check`;
-
-      const list = document.getElementById('goalsList');
-      if (!state.goals.length) {
-        list.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted); font-size:13px;">No savings goals yet. Tap + New Goal to start.</div>';
-        return;
-      }
-
-      list.innerHTML = state.goals.map((g) => {
-        const target = Math.max(1, Number(g.target) || 1);
-        const saved = Math.max(0, Number(g.saved) || 0);
-        const pct = Math.min(100, (saved / target) * 100);
-        const remaining = Math.max(0, target - saved);
-        const perCheck = Math.max(0, Number(g.perCheck) || 0);
-        const autoBonus = g.autoSurplus && m.surplus > 0 ? m.surplus / m.checksPerMonth : 0;
-        const effectivePerCheck = perCheck + autoBonus;
-        const checksLeft = effectivePerCheck > 0 && remaining > 0 ? Math.ceil(remaining / effectivePerCheck) : null;
-        const etaText = remaining === 0
-          ? 'Completed'
-          : checksLeft !== null
-            ? new Date(Date.now() + (checksLeft / m.checksPerMonth) * 30.44 * 86400000).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-            : 'Set per/check';
-
-        return `
-          <div class="goal-card">
-            <div class="goal-top">
-              <div>
-                <div class="goal-name">${escapeHtml(g.name)}</div>
-                <div class="goal-meta">${fmt(perCheck)}/check ${g.autoSurplus ? '· Auto-surplus ON' : ''} · ETA: ${etaText}</div>
-              </div>
-              <span class="badge badge-gold">${pct.toFixed(0)}%</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
-            <div class="goal-stats">
-              <span>${fmt(saved)} / ${fmt(target)}</span>
-              <span>${checksLeft !== null ? checksLeft + ' checks left' : '—'}</span>
-            </div>
-            <div class="goal-actions">
-              <button class="btn-chip accent" type="button" onclick="quickDeposit('${g.id}', 25)">+$25</button>
-              <button class="btn-chip" type="button" onclick="quickDeposit('${g.id}', 50)">+$50</button>
-              <button class="btn-chip" type="button" onclick="openDepositModal('${g.id}')">Custom Deposit</button>
-              <button class="btn-chip" type="button" onclick="openGoalModal('${g.id}')">Edit</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderChat() {
-      const box = document.getElementById('chatMessages');
-      box.innerHTML = state.chat.map((m) => {
-        if (m.type === 'action_card') {
-          const items = (m.changes || []).map((c) => `<li>• ${escapeHtml(c)}</li>`).join('');
-          return `
-            <div class="ai-action-card">
-              <div class="ai-action-header">
-                <span class="ai-action-title">Budget Updated</span>
-                ${m.undoId ? `<button class="ai-undo-btn" type="button" onclick="undoSnapshot('${m.undoId}')">Undo</button>` : ''}
-              </div>
-              <ul class="ai-action-list">${items}</ul>
-            </div>
-          `;
-        }
-        return `<div class="bubble ${m.role === 'user' ? 'user' : 'ai'}">${escapeHtml(m.text)}</div>`;
-      }).join('');
-      box.scrollTop = box.scrollHeight;
-    }
-
-    /* Slider Handlers */
-    function updateBill(key, val) {
-      state.bills[key] = Math.max(0, Number(val) || 0);
-      saveState();
-      renderHeader();
-      renderOverview();
-      renderSliders();
-    }
-    function updateGroceries(val) {
-      state.groceries = Math.max(0, Number(val) || 0);
-      saveState();
-      renderOverview();
-      renderSliders();
-    }
-    function updateSavingsCheck(val) {
-      state.savingsPerCheck = Math.max(0, Number(val) || 0);
-      saveState();
-      renderOverview();
-      renderSliders();
-    }
-    function updateCustomExpense(id, val) {
-      const exp = state.customExpenses.find((e) => e.id === id);
-      if (!exp) return;
-      exp.amount = Math.max(0, Number(val) || 0);
-      saveState();
-      renderOverview();
-      renderSliders();
-    }
-    function deleteCustomExpense(id) {
-      pushUndo('remove custom expense');
-      state.customExpenses = state.customExpenses.filter((e) => e.id !== id);
-      saveState();
-      renderAll();
-      showToast('Expense removed');
-    }
-
-    /* Modals */
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    function openIncomeModal(id) {
-      const delBtn = document.getElementById('deleteIncomeBtn');
-      if (id) {
-        const inc = state.incomes.find((i) => i.id === id);
-        if (!inc) return;
-        document.getElementById('incomeModalTitle').textContent = 'Edit Income Source';
-        document.getElementById('incomeId').value = inc.id;
-        document.getElementById('incomeName').value = inc.name;
-        document.getElementById('incomeAmount').value = inc.amount;
-        document.getElementById('incomeFrequency').value = inc.frequency;
-        delBtn.style.display = 'inline-block';
-      } else {
-        document.getElementById('incomeModalTitle').textContent = 'Add Income Source';
-        document.getElementById('incomeId').value = '';
-        document.getElementById('incomeName').value = '';
-        document.getElementById('incomeAmount').value = '';
-        document.getElementById('incomeFrequency').value = 'biweekly';
-        delBtn.style.display = 'none';
-      }
-      openModal('incomeModal');
-    }
-
-    function openGoalModal(id) {
-      const delBtn = document.getElementById('deleteGoalBtn');
-      if (id) {
-        const g = state.goals.find((x) => x.id === id);
-        if (!g) return;
-        document.getElementById('goalModalTitle').textContent = 'Edit Savings Goal';
-        document.getElementById('goalId').value = g.id;
-        document.getElementById('goalName').value = g.name;
-        document.getElementById('goalTarget').value = g.target;
-        document.getElementById('goalSaved').value = g.saved;
-        document.getElementById('goalPerCheck').value = g.perCheck;
-        document.getElementById('goalAutoSurplus').checked = !!g.autoSurplus;
-        delBtn.style.display = 'inline-block';
-      } else {
-        document.getElementById('goalModalTitle').textContent = 'New Savings Goal';
-        document.getElementById('goalId').value = '';
-        document.getElementById('goalName').value = '';
-        document.getElementById('goalTarget').value = '';
-        document.getElementById('goalSaved').value = '0';
-        document.getElementById('goalPerCheck').value = '0';
-        document.getElementById('goalAutoSurplus').checked = false;
-        delBtn.style.display = 'none';
-      }
-      openModal('goalModal');
-    }
-
-    function openDepositModal(goalId) {
-      document.getElementById('depositGoalId').value = goalId;
-      document.getElementById('depositAmount').value = '50';
-      openModal('depositModal');
-    }
-
-    function quickDeposit(goalId, amt) {
-      const g = state.goals.find((x) => x.id === goalId);
-      if (!g) return;
-      pushUndo('deposit ' + g.name);
-      g.saved = (Number(g.saved) || 0) + amt;
-      saveState();
-      renderGoals();
-      renderOverview();
-      showToast(`Deposited ${fmt(amt)} to ${g.name}`);
-    }
-
-    /* Gemini Tool Calling */
-    const GEMINI_TOOLS = [
-      {
-        functionDeclarations: [
-          {
-            name: 'add_income',
-            description: 'Add a new income source',
-            parameters: {
-              type: 'OBJECT',
-              properties: {
-                name: { type: 'STRING' },
-                amount: { type: 'NUMBER' },
-                frequency: { type: 'STRING', enum: ['weekly', 'biweekly', 'semimonthly', 'monthly'] }
-              },
-              required: ['name', 'amount', 'frequency']
-            }
-          },
-          {
-            name: 'update_income',
-            description: 'Update an income source by name (or primary if omitted)',
-            parameters: {
-              type: 'OBJECT',
-              properties: {
-                name: { type: 'STRING' },
-                amount: { type: 'NUMBER' },
-                frequency: { type: 'STRING', enum: ['weekly', 'biweekly', 'semimonthly', 'monthly'] }
-              }
-            }
-          },
-          {
-            name: 'remove_income',
-            description: 'Remove an income source by name',
-            parameters: {
-              type: 'OBJECT',
-              properties: { name: { type: 'STRING' } },
-              required: ['name']
-            }
-          },
-          {
-            name: 'add_goal',
-            description: 'Add a savings goal',
-            parameters: {
-              type: 'OBJECT',
-              properties: {
-                name: { type: 'STRING' },
-                target: { type: 'NUMBER' },
-                saved: { type: 'NUMBER' },
-                perCheck: { type: 'NUMBER' }
-              },
-              required: ['name', 'target']
-            }
-          },
-          {
-            name: 'deposit_goal',
-            description: 'Deposit money into a savings goal by name',
-            parameters: {
-              type: 'OBJECT',
-              properties: {
-                name: { type: 'STRING' },
-                amount: { type: 'NUMBER' }
-              },
-              required: ['name', 'amount']
-            }
-          },
-          {
-            name: 'update_expense',
-            description: 'Update groceries, a core bill, or add/update a custom expense',
-            parameters: {
-              type: 'OBJECT',
-              properties: {
-                name: { type: 'STRING' },
-                amount: { type: 'NUMBER' },
-                category: { type: 'STRING', enum: ['fixed', 'variable'] }
-              },
-              required: ['name', 'amount']
-            }
-          },
-          {
-            name: 'update_savings_per_check',
-            description: 'Set the base savings amount per paycheck',
-            parameters: {
-              type: 'OBJECT',
-              properties: { amount: { type: 'NUMBER' } },
-              required: ['amount']
-            }
-          }
-        ]
-      }
-    ];
-
-    function applyToolCall(name, args = {}) {
-      const undoId = pushUndo(name);
-      let label = '';
-
-      if (name === 'add_income') {
-        state.incomes.push({
-          id: 'inc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          name: String(args.name || 'Income'),
-          amount: Math.max(0, Number(args.amount) || 0),
-          frequency: args.frequency || 'biweekly'
-        });
-        label = `Added income "${args.name}" (${fmt(args.amount)} ${args.frequency || 'biweekly'})`;
-      } else if (name === 'update_income') {
-        const inc = args.name
-          ? state.incomes.find((i) => i.name.toLowerCase().includes(String(args.name).toLowerCase()))
-          : state.incomes[0];
-        if (!inc) { state.undoStack.pop(); return null; }
-        if (args.amount !== undefined) inc.amount = Math.max(0, Number(args.amount) || 0);
-        if (args.frequency) inc.frequency = args.frequency;
-        label = `Updated income "${inc.name}" to ${fmt(inc.amount)}/${inc.frequency}`;
-      } else if (name === 'remove_income') {
-        const before = state.incomes.length;
-        state.incomes = state.incomes.filter((i) => !i.name.toLowerCase().includes(String(args.name || '').toLowerCase()));
-        if (state.incomes.length === before) { state.undoStack.pop(); return null; }
-        label = `Removed income "${args.name}"`;
-      } else if (name === 'add_goal') {
-        state.goals.push({
-          id: 'goal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          name: String(args.name || 'Goal'),
-          target: Math.max(1, Number(args.target) || 100),
-          saved: Math.max(0, Number(args.saved) || 0),
-          perCheck: Math.max(0, Number(args.perCheck) || 0),
-          autoSurplus: false
-        });
-        label = `Added goal "${args.name}" (${fmt(args.target)})`;
-      } else if (name === 'deposit_goal') {
-        const g = state.goals.find((x) => x.name.toLowerCase().includes(String(args.name || '').toLowerCase()));
-        if (!g) { state.undoStack.pop(); return null; }
-        g.saved = (Number(g.saved) || 0) + (Number(args.amount) || 0);
-        label = `Deposited ${fmt(args.amount)} into "${g.name}"`;
-      } else if (name === 'update_expense') {
-        const lower = String(args.name || '').toLowerCase();
-        const amt = Math.max(0, Number(args.amount) || 0);
-        if (lower.includes('grocer')) {
-          state.groceries = amt;
-          label = `Updated Groceries to ${fmt(amt)}/mo`;
-        } else {
-          const core = CORE_BILL_DEFS.find((d) => d.label.toLowerCase() === lower || d.key === lower);
-          if (core) {
-            state.bills[core.key] = amt;
-            label = `Updated ${core.label} to ${fmt(amt)}/mo`;
-          } else {
-            const existing = state.customExpenses.find((e) => e.name.toLowerCase().includes(lower));
-            if (existing) {
-              existing.amount = amt;
-              if (args.category) existing.category = args.category;
-              label = `Updated "${existing.name}" to ${fmt(amt)}/mo`;
-            } else {
-              state.customExpenses.push({
-                id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-                name: String(args.name || 'Expense'),
-                amount: amt,
-                category: args.category === 'variable' ? 'variable' : 'fixed'
-              });
-              label = `Added expense "${args.name}" (${fmt(amt)}/mo)`;
-            }
-          }
-        }
-      } else if (name === 'update_savings_per_check') {
-        state.savingsPerCheck = Math.max(0, Number(args.amount) || 0);
-        label = `Set base savings to ${fmt(state.savingsPerCheck)}/check`;
-      } else {
-        state.undoStack.pop();
-        return null;
-      }
-
-      saveState();
-      return { label, undoId };
-    }
-
-    /* Event Wiring */
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        const savedKey = localStorage.getItem(KEY_STORAGE) || '';
-        if (savedKey) document.getElementById('geminiKeyInput').value = savedKey;
-      } catch (err) {}
-
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const tab = btn.dataset.tab;
-          document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
-          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById('tab-' + tab).classList.add('active');
-        });
-      });
-
-      document.querySelectorAll('[data-close]').forEach((el) => {
-        el.addEventListener('click', () => closeModal(el.dataset.close));
-      });
-
-      document.getElementById('openAddIncomeBtn').addEventListener('click', () => openIncomeModal());
-      document.getElementById('saveIncomeBtn').addEventListener('click', () => {
-        const id = document.getElementById('incomeId').value;
-        const name = document.getElementById('incomeName').value.trim();
-        const amount = Math.max(0, Number(document.getElementById('incomeAmount').value) || 0);
-        const frequency = document.getElementById('incomeFrequency').value;
-        if (!name) return;
-        pushUndo('save income');
-        if (id) {
-          const inc = state.incomes.find((i) => i.id === id);
-          if (inc) { inc.name = name; inc.amount = amount; inc.frequency = frequency; }
-        } else {
-          state.incomes.push({ id: 'inc_' + Date.now(), name, amount, frequency });
-        }
-        saveState();
-        closeModal('incomeModal');
-        renderAll();
-        showToast('Income saved');
-      });
-
-      document.getElementById('deleteIncomeBtn').addEventListener('click', () => {
-        const id = document.getElementById('incomeId').value;
-        if (!id) return;
-        pushUndo('delete income');
-        state.incomes = state.incomes.filter((i) => i.id !== id);
-        saveState();
-        closeModal('incomeModal');
-        renderAll();
-        showToast('Income removed');
-      });
-
-      document.getElementById('openAddExpenseBtn').addEventListener('click', () => {
-        document.getElementById('expenseName').value = '';
-        document.getElementById('expenseAmount').value = '';
-        document.getElementById('expenseCategory').value = 'fixed';
-        openModal('expenseModal');
-      });
-
-      document.getElementById('saveExpenseBtn').addEventListener('click', () => {
-        const name = document.getElementById('expenseName').value.trim();
-        const amount = Math.max(0, Number(document.getElementById('expenseAmount').value) || 0);
-        const category = document.getElementById('expenseCategory').value;
-        if (!name) return;
-        pushUndo('add expense');
-        state.customExpenses.push({ id: 'exp_' + Date.now(), name, amount, category });
-        saveState();
-        closeModal('expenseModal');
-        renderAll();
-        showToast('Expense added');
-      });
-
-      document.getElementById('openAddGoalBtn').addEventListener('click', () => openGoalModal());
-      document.getElementById('saveGoalBtn').addEventListener('click', () => {
-        const id = document.getElementById('goalId').value;
-        const name = document.getElementById('goalName').value.trim();
-        const target = Math.max(1, Number(document.getElementById('goalTarget').value) || 1);
-        const saved = Math.max(0, Number(document.getElementById('goalSaved').value) || 0);
-        const perCheck = Math.max(0, Number(document.getElementById('goalPerCheck').value) || 0);
-        const autoSurplus = document.getElementById('goalAutoSurplus').checked;
-        if (!name) return;
-        pushUndo('save goal');
-        if (id) {
-          const g = state.goals.find((x) => x.id === id);
-          if (g) { g.name = name; g.target = target; g.saved = saved; g.perCheck = perCheck; g.autoSurplus = autoSurplus; }
-        } else {
-          state.goals.push({ id: 'goal_' + Date.now(), name, target, saved, perCheck, autoSurplus });
-        }
-        saveState();
-        closeModal('goalModal');
-        renderAll();
-        showToast('Goal saved');
-      });
-
-      document.getElementById('deleteGoalBtn').addEventListener('click', () => {
-        const id = document.getElementById('goalId').value;
-        if (!id) return;
-        pushUndo('delete goal');
-        state.goals = state.goals.filter((x) => x.id !== id);
-        saveState();
-        closeModal('goalModal');
-        renderAll();
-        showToast('Goal deleted');
-      });
-
-      document.getElementById('confirmDepositBtn').addEventListener('click', () => {
-        const id = document.getElementById('depositGoalId').value;
-        const amt = Math.max(0, Number(document.getElementById('depositAmount').value) || 0);
-        const g = state.goals.find((x) => x.id === id);
-        if (!g || amt <= 0) return;
-        pushUndo('deposit');
-        g.saved = (Number(g.saved) || 0) + amt;
-        saveState();
-        closeModal('depositModal');
-        renderAll();
-        showToast('Deposit recorded');
-      });
-
-      document.getElementById('saveKeyBtn').addEventListener('click', () => {
-        const k = document.getElementById('geminiKeyInput').value.trim();
-        try { localStorage.setItem(KEY_STORAGE, k); } catch (err) {}
-        showToast('API key saved');
-      });
-
-      document.getElementById('clearChatBtn').addEventListener('click', () => {
-        state.chat = [defaultState().chat[0]];
-        saveState();
-        renderChat();
-      });
-
-      document.querySelectorAll('.prompt-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          document.getElementById('chatInput').value = chip.dataset.prompt;
-          document.getElementById('chatForm').dispatchEvent(new Event('submit'));
-        });
-      });
-
-      document.getElementById('chatForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const input = document.getElementById('chatInput');
-        const prompt = input.value.trim();
-        if (!prompt) return;
-        input.value = '';
-        state.chat.push({ role: 'user', text: prompt });
-        renderChat();
-
-        let apiKey = '';
-        try { apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim(); } catch (err) {}
-
-        if (!apiKey) {
-          state.chat.push({ role: 'ai', text: 'Save a Gemini API key above to use live AI budget edits and math.' });
-          saveState();
-          renderChat();
-          return;
-        }
-
-        const context = JSON.stringify({
-          incomes: state.incomes,
-          bills: state.bills,
-          groceries: state.groceries,
-          savingsPerCheck: state.savingsPerCheck,
-          customExpenses: state.customExpenses,
-          goals: state.goals,
-          metrics: computeMetrics()
-        });
-
-        try {
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                systemInstruction: {
-                  parts: [{ text: 'You are Money HQ AI. Use tools for budget edits. Current state: ' + context }]
-                },
-                contents: [{ role: 'user', parts: [{ text: prompt }] }],
-                tools: GEMINI_TOOLS
-              })
-            }
-          );
-          const data = await res.json();
-          const parts = data?.candidates?.[0]?.content?.parts || [];
-          const changes = [];
-          let textReply = '';
-
-          for (const part of parts) {
-            if (part.functionCall) {
-              const applied = applyToolCall(part.functionCall.name, part.functionCall.args || {});
-              if (applied) changes.push(applied.label);
-            }
-            if (part.text) textReply += part.text;
-          }
-
-          if (!changes.length && textReply) {
-            const match = textReply.match(/```json\s*([\s\S]*?)```/i);
-            if (match) {
-              try {
-                const parsed = JSON.parse(match[1]);
-                const applied = applyToolCall(parsed.tool || parsed.name, parsed.args || {});
-                if (applied) changes.push(applied.label);
-              } catch (err) {}
-            }
-          }
-
-          if (changes.length) {
-            const lastUndo = state.undoStack[state.undoStack.length - 1]?.id;
-            state.chat.push({ type: 'action_card', changes, undoId: lastUndo });
-          }
-          if (textReply && !/```json/i.test(textReply)) {
-            state.chat.push({ role: 'ai', text: textReply.trim() });
-          } else if (!changes.length) {
-            state.chat.push({ role: 'ai', text: 'Reviewed your budget—no changes needed.' });
-          }
-        } catch (err) {
-          state.chat.push({ role: 'ai', text: 'Unable to reach Gemini right now. Check your API key and connection.' });
-        }
-
-        saveState();
-        renderAll();
-      });
-
-      renderAll();
-    });
-  </script>
-</body>
-</html>
